@@ -122,7 +122,7 @@ final class LosslessFrameGenerationEngine: @unchecked Sendable {
         let fast = LSFG31Shaders.allIDs(fp16: fp16, performance: true)
         let ids = quality.union(fast).sorted()
         for id in ids where spirv[id] == nil {
-            throw KernelError("Lossless.dll has no shader \(id). This Lossless Scaling version is not supported yet.")
+            throw KernelError(L10n.string("lossless.error.no_shader", id))
         }
 
         let built = Mutex<[UInt32: LSFGKernels.Kernel]>([:])
@@ -152,7 +152,7 @@ final class LosslessFrameGenerationEngine: @unchecked Sendable {
         defer { lsfg_translation_free(&translation) }
         guard let msl = translation.msl, let entry = translation.entryPoint else {
             let reason = translation.error.map { String(cString: $0) } ?? "unknown error"
-            throw KernelError("Could not translate shader \(id) to Metal: \(reason)")
+            throw KernelError(L10n.string("lossless.error.translate_failed", id, reason))
         }
 
         let options = MTLCompileOptions()
@@ -163,19 +163,19 @@ final class LosslessFrameGenerationEngine: @unchecked Sendable {
         do {
             let library = try device.makeLibrary(source: String(cString: msl), options: options)
             guard let made = library.makeFunction(name: String(cString: entry)) else {
-                throw KernelError("Shader \(id) has no kernel \(String(cString: entry)).")
+                throw KernelError(L10n.string("lossless.error.no_kernel", id, String(cString: entry)))
             }
             function = made
         } catch let error as KernelError {
             throw error
         } catch {
-            throw KernelError("Could not compile shader \(id) for Metal: \(error.localizedDescription)")
+            throw KernelError(L10n.string("lossless.error.compile_failed", id, error.localizedDescription))
         }
         let pipeline = try device.makeComputePipelineState(function: function)
         let size = MTLSize(width: Int(translation.localSize.0), height: Int(translation.localSize.1),
                            depth: Int(translation.localSize.2))
         guard size.width * size.height * size.depth <= pipeline.maxTotalThreadsPerThreadgroup else {
-            throw KernelError("Shader \(id) needs \(size.width)x\(size.height) threads per group; this GPU allows \(pipeline.maxTotalThreadsPerThreadgroup).")
+            throw KernelError(L10n.string("lossless.error.threadgroup", id, size.width, size.height, pipeline.maxTotalThreadsPerThreadgroup))
         }
         return LSFGKernels.Kernel(pipeline: pipeline, threadgroupSize: size)
     }

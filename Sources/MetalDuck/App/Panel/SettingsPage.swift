@@ -7,7 +7,7 @@ struct SettingsPage: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            PageHeader(model: model, title: "Settings", line: "Control MetalDuck without switching apps.") {}.reveal(0)
+            PageHeader(model: model, title: L10n.string("settings.title"), line: L10n.string("settings.message")) {}.reveal(0)
             HStack(alignment: .top, spacing: 14) {
                 shortcutPanel.reveal(1)
                 emergencyPanel.reveal(2)
@@ -20,9 +20,9 @@ struct SettingsPage: View {
     private var shortcutPanel: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                heading("Start and stop from any app", "Works while you watch or play in full screen.")
+                heading(L10n.string("settings.shortcut.heading"), L10n.string("settings.shortcut.subheading"))
                 Spacer()
-                SettingToggle(label: "Start and stop from any app", isOn: Binding(get: { model.shortcut.enabled }, set: { enabled in
+                SettingToggle(label: L10n.string("settings.shortcut.heading"), isOn: Binding(get: { model.shortcut.enabled }, set: { enabled in
                     recorder.stop()
                     var changed = model.shortcut
                     changed.enabled = enabled
@@ -31,28 +31,28 @@ struct SettingsPage: View {
             }
             HStack {
                 if recorder.isRecording {
-                    Text("Press a shortcut…").font(.system(size: 14, weight: .medium)).foregroundStyle(Tone.built).frame(height: 38)
+                    Text(L10n.string("shortcut.recording")).font(.system(size: 14, weight: .medium)).foregroundStyle(Tone.built).frame(height: 38)
                 } else if model.shortcut.keyCode == nil {
-                    Text("No shortcut yet").font(.system(size: 14)).foregroundStyle(Tone.text(0.7)).frame(height: 38)
+                    Text(L10n.string("settings.shortcut.none")).font(.system(size: 14)).foregroundStyle(Tone.text(0.7)).frame(height: 38)
                 } else {
                     KeyCaps(keys: model.shortcut.keyCaps)
                 }
                 Spacer()
-                PillButton(title: recorder.isRecording ? "Cancel" : "Record new") {
+                PillButton(title: recorder.isRecording ? L10n.string("common.cancel") : L10n.string("settings.shortcut.record_new")) {
                     if recorder.isRecording { recorder.stop() } else { recorder.start(save) }
                 }
             }
             .opacity(model.shortcut.enabled ? 1 : 0.4).disabled(!model.shortcut.enabled)
-            note("Use a key with ⌘, ⌥, ⌃ or ⇧, or a function key. Delete clears it, Esc cancels.")
+            note(L10n.string("settings.shortcut.note"))
         }
         .padding(22).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).panel()
     }
 
     private var emergencyPanel: some View {
         VStack(alignment: .leading, spacing: 16) {
-            heading("Emergency stop", "Always stops scaling, from anywhere.")
+            heading(L10n.string("settings.emergency.heading"), L10n.string("settings.emergency.subheading"))
             KeyCaps(keys: ["⌃", "⌥", "⌘", "esc"])
-            note("It cannot be changed or turned off.")
+            note(L10n.string("settings.emergency.note"))
         }
         .padding(22).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).panel()
     }

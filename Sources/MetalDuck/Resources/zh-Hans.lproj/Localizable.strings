@@ -1,0 +1,360 @@
+/* 主菜单 */
+"menu.app.about" = "关于 MetalDuck";
+"menu.app.hide" = "隐藏 MetalDuck";
+"menu.app.hide_others" = "隐藏其他";
+"menu.app.show_all" = "全部显示";
+"menu.app.quit" = "退出 MetalDuck";
+"menu.edit" = "编辑";
+"menu.edit.undo" = "撤销";
+"menu.edit.redo" = "重做";
+"menu.edit.cut" = "剪切";
+"menu.edit.copy" = "拷贝";
+"menu.edit.paste" = "粘贴";
+"menu.edit.select_all" = "全选";
+"menu.window" = "窗口";
+"menu.window.minimize" = "最小化";
+"menu.window.close" = "关闭";
+
+/* 应用 / 致命错误 */
+"app.init_failed.title" = "MetalDuck 初始化失败";
+"app.init_failed.quit" = "退出";
+
+/* 状态栏菜单 */
+"menubar.running" = "缩放运行中";
+"menubar.idle" = "未运行";
+"menubar.stop" = "停止缩放";
+"menubar.start" = "开始缩放";
+"menubar.stop_hint" = "使用 %@ 停止";
+"menubar.show_window" = "显示窗口";
+"menubar.quit" = "退出 MetalDuck";
+"menubar.tooltip.running" = "MetalDuck — 按 %@ 停止";
+
+/* 状态徽章 */
+
+/* 枚举 */
+"upscaler.native_linear" = "原生线性";
+"upscaler.metalfx_spatial" = "MetalFX Spatial";
+"upscaler.metalfx_temporal" = "MetalFX Temporal";
+"sampling.nearest" = "最近邻";
+"sampling.linear" = "线性";
+"artifact_guard.off" = "关闭";
+"artifact_guard.balanced" = "均衡";
+"artifact_guard.strong" = "强";
+"engine.metalduck" = "MetalDuck";
+"engine.lossless" = "Lossless FG";
+"capture_mode.short.automatic" = "自动";
+"capture_mode.short.display" = "显示器";
+"capture_mode.short.window" = "窗口";
+
+/* 配置 */
+"profile.games" = "游戏";
+"profile.anime" = "动漫";
+"profile.video" = "视频";
+"profile.default" = "默认";
+"profile.copy_format" = "%@ 副本";
+"profile.custom_default_name" = "自定义配置";
+"profile.name_placeholder" = "配置名称";
+
+/* 配置弹窗 */
+"profile.add.title" = "新建配置";
+"profile.add.message" = "将当前的捕获、缩放和帧生成设置保存为新配置。";
+"profile.add.create" = "创建";
+"profile.rename.title" = "重命名配置";
+"profile.rename.message" = "为此配置输入新名称。";
+"profile.rename.save" = "保存";
+"profile.delete.title" = "删除“%@”？";
+"profile.delete.message" = "此配置及其设置将被移除，且无法撤销。";
+"profile.delete.confirm" = "删除";
+
+/* 通用按钮 */
+"common.cancel" = "取消";
+"common.start" = "开始";
+"common.stop" = "停止";
+"common.off" = "关闭";
+"common.copied" = "已复制";
+"common.import" = "导入";
+"common.import_ellipsis" = "导入…";
+
+/* 快捷键 */
+"shortcut.none" = "无";
+"shortcut.space" = "空格";
+"shortcut.key_format" = "按键 %d";
+"shortcut.record" = "录制快捷键";
+"shortcut.recording" = "请按下快捷键…";
+
+/* 控制面板侧边栏 */
+"sidebar.add_profile.help" = "用当前设置新建配置";
+"sidebar.guide" = "指南";
+"sidebar.monitor" = "监控";
+"sidebar.settings" = "设置";
+"sidebar.menu.duplicate" = "创建副本";
+"sidebar.menu.rename" = "重命名…";
+"sidebar.menu.delete" = "删除…";
+
+/* 控制面板顶部与会话卡片 */
+"panel.status.ready" = "就绪";
+"panel.status.running" = "运行中";
+"panel.status.stopped" = "已停止";
+"panel.status.starting" = "正在启动…";
+"panel.status.stopping" = "正在停止…";
+"panel.status.running_waiting" = "运行中（等待画面…）";
+"panel.status.scanning" = "正在扫描捕获源…";
+"panel.status.sources_updated" = "捕获源已更新";
+"panel.status.capture_target_failed" = "设置捕获目标失败";
+"panel.status.capture_config_failed" = "更新捕获配置失败";
+"panel.status.screen_recording_on" = "屏幕录制权限已开启，已就绪。";
+"panel.status.screen_recording_denied" = "屏幕录制权限被拒绝。";
+"panel.status.set_stop_shortcut" = "请先设置停止快捷键再开始。";
+"panel.status.no_picture" = "尚未收到所选窗口的画面。如果该窗口处于其他桌面的全屏状态，请先切过去或重新选择窗口。";
+"panel.status.start_failed" = "启动失败";
+"panel.status.start_failed_detail" = "启动失败：%@";
+"panel.status.tracking_window" = "正在追踪新窗口（全屏切换？）…";
+"panel.status.capture_stalled" = "捕获已停滞，请刷新捕获源或改用显示器捕获。";
+"panel.status.window_lost" = "窗口已丢失，请检查窗口是否可见。";
+"panel.status.error_format" = "错误：%@";
+"panel.status.output_fg_on" = "输出：%d × %d = %d fps";
+"panel.status.output_fg_off" = "输出：%d fps（帧生成已关闭）";
+"panel.status.upscaling" = "缩放算法：%@";
+"panel.status.scale_factor" = "缩放比例：%.2f×";
+"panel.status.match_output_on" = "匹配输出分辨率：开启";
+"panel.status.match_output_off" = "匹配输出分辨率：关闭";
+"panel.status.sampling" = "采样方式：%@";
+"panel.status.sharpness" = "锐化：%.2f";
+"panel.status.dynamic_res_on" = "动态分辨率：开启";
+"panel.status.dynamic_res_off" = "动态分辨率：关闭";
+"panel.status.hud_on" = "状态悬浮窗：开启";
+"panel.status.hud_off" = "状态悬浮窗：关闭";
+"panel.status.artifact_guard" = "伪影抑制：%@";
+"panel.status.engine" = "引擎：%@";
+"panel.status.lsfg_mode" = "LSFG 模式：%@";
+"panel.status.flow_scale" = "光流比例：%.0f%%";
+"panel.status.lossless_missing" = "Lossless FG 需要 Lossless.dll：可点击“Steam 控制台”下载，或用“导入…”选择文件。在此之前将使用 MetalDuck 引擎。";
+"panel.status.lossless_building" = "正在从 Lossless.dll 构建 Lossless FG…";
+"panel.status.lossless_failed" = "Lossless FG 启动失败：%@ 暂由 MetalDuck 引擎运行。";
+"panel.status.waiting_frames" = "等待画面…";
+"panel.status.starting_capture" = "正在启动捕获…";
+"panel.status.processing_active" = "处理中";
+"panel.metric.generated" = "生成";
+"panel.metric.resolution" = "分辨率";
+"panel.metric.fg_off" = "帧生成已关闭";
+"panel.screen_recording.message" = "MetalDuck 需要屏幕录制权限。已经开启了吗？请重新启动应用以生效。";
+"panel.screen_recording.open_settings" = "打开设置…";
+"panel.screen_recording.relaunch" = "重新启动";
+"panel.source.auto_preferred" = "自动（优先窗口）";
+"panel.source.none" = "未找到捕获源";
+"panel.source.refresh.help" = "刷新窗口和显示器列表";
+"panel.source.label_auto" = "捕获源";
+
+/* 信息按钮 */
+
+/* 捕获分组 */
+"group.capture.mode.help" = "捕获单个窗口、整个显示器，或由 MetalDuck 自动选择。";
+"group.capture.cursor" = "显示光标";
+"group.capture.rate" = "捕获帧率";
+"group.capture.queue" = "队列深度";
+"group.capture.queue.help" = "缓冲帧数量。越高越稳定，越低延迟越小。";
+
+/* 帧生成分组 */
+"group.fg" = "帧生成";
+"group.fg.engine" = "引擎";
+"group.fg.lsfg_mode.help" = "性能模式使用一半的特征通道：速度更快，画面略柔和。";
+"group.fg.lsfg_mode.quality" = "画质";
+"group.fg.lsfg_mode.performance" = "性能";
+"group.fg.flow_scale" = "光流比例";
+"group.fg.flow_scale.help" = "相对捕获分辨率的运动搜索比例。越低越快，100% 追踪运动最精准。";
+"group.fg.multiplier.help" = "2×、3×、4× 表示每捕获 1 帧对应的输出帧数。";
+"group.fg.artifact_guard" = "伪影抑制";
+
+/* Lossless 控件 */
+"lossless.import.help" = "从 Steam 下载目录之外的位置导入 Lossless.dll。";
+"lossless.status.imported" = "已导入 · %@";
+"lossless.status.not_found" = "未找到";
+"lossless.alert.no_steam.title" = "未安装 Steam";
+"lossless.alert.no_steam.message" = "请先安装并登录 Steam，然后重试。命令 %@ 已复制到剪贴板。";
+"lossless.panel.message" = "请从你下载的 Lossless Scaling 中选择 Lossless.dll。";
+"lossless.alert.import_failed.title" = "无法导入 Lossless.dll";
+"lossless.error.unreadable" = "无法读取该文件。";
+"lossless.error.wrong_file" = "%@ 不是帧生成库文件，请从同一目录选择 Lossless.dll。";
+"lossless.error.not_dll" = "这不是有效的 Windows DLL，请选择 Steam 下载的 Lossless.dll。";
+"lossless.error.no_shader" = "Lossless.dll 中缺少着色器 %d，暂不支持此版本的 Lossless Scaling。";
+"lossless.error.translate_failed" = "无法将着色器 %d 转译为 Metal：%@";
+"lossless.error.no_kernel" = "着色器 %d 中缺少内核 %@。";
+"lossless.error.compile_failed" = "无法将着色器 %d 编译为 Metal：%@";
+"lossless.error.threadgroup" = "着色器 %d 每组需要 %d×%d 线程，但当前 GPU 仅允许 %d。";
+
+/* 缩放分组 */
+"group.scaling" = "缩放";
+"group.scaling.upscaler" = "缩放算法";
+"group.scaling.upscaler.help" = "MetalFX Spatial 更清晰；原生线性更省资源。";
+"group.scaling.fit" = "匹配输出窗口";
+"group.scaling.fit.help" = "先将源画面缩放到输出窗口大小，再应用缩放比例。";
+"group.scaling.factor" = "缩放比例";
+"group.scaling.sampling" = "采样方式";
+"group.scaling.sampling.help" = "原生重采样使用的滤波方式。";
+"group.scaling.sharpness" = "锐化";
+"group.scaling.sharpness.help" = "后处理锐化强度。";
+
+/* 动态分辨率分组 */
+"group.dynres" = "动态分辨率";
+"group.dynres.min" = "最小值";
+"group.dynres.max" = "最大值";
+
+/* 设置弹窗 */
+"settings.title" = "设置";
+"settings.message" = "无需切换应用即可控制 MetalDuck。";
+
+/* 停止快捷键弹窗 */
+"stop_shortcut.title" = "设置停止快捷键";
+"stop_shortcut.message" = "缩放画面可能会覆盖当前窗口。请先设置一个快捷键，以便在任意应用中随时关闭缩放。";
+"stop_shortcut.hint" = "%@ 以及菜单栏中的 MetalDuck 图标也始终可以停止缩放。";
+
+/* 指南弹窗 */
+"guide.title" = "指南";
+"guide.subtitle" = "每个阶段都只处理上一阶段输出的画面。";
+"guide.github.help" = "打开 MetalDuck GitHub 仓库";
+"guide.topic.capture.title" = "捕获";
+"guide.topic.capture.affects" = "决定后续所有环节所使用的原始帧。";
+"guide.topic.fg.title" = "帧生成";
+"guide.topic.fg.affects" = "按倍率放大捕获帧率，本身没有独立的帧率上限。";
+"guide.topic.fg.body" = "“关闭”会按原样显示捕获帧。2×、3×、4× 会为每 1 个真实帧生成对应数量的画面，通过分析相邻两帧之间的运动来补齐中间帧。由于需要等待下一帧到达，画面会比源内容滞后约 1 帧加数毫秒。输出帧率始终等于“捕获帧率 × 倍率”，例如 30 fps 开 2× 即 60 fps。";
+"guide.topic.scaling.title" = "缩放";
+"guide.topic.scaling.affects" = "决定画面渲染的大小与清晰度。";
+"guide.topic.scaling.body" = "“匹配输出窗口”会先将画面缩放到输出窗口大小，再乘以“缩放比例”。MetalFX Spatial 会重建细节；“原生线性”仅做重采样，开销更低。锐化在缩放完成后执行。";
+"guide.topic.dynres.title" = "动态分辨率";
+"guide.topic.dynres.affects" = "在输出跟不上时适当降低分辨率以保证流畅。";
+"guide.topic.dynres.body" = "当渲染耗时落后于目标输出帧率时，渲染比例会在最小值和最大值之间自动下调，有余量时再回升，通过略微缩小渲染尺寸来减少卡顿。";
+"guide.topic.session.title" = "启动与停止";
+"guide.topic.session.affects" = "运行整条处理管线，并支持在任意位置退出。";
+
+/* 监控页 */
+"monitor.title" = "监控";
+"monitor.card.cpu" = "CPU";
+"monitor.card.log" = "事件日志";
+"monitor.meter.memory" = "内存";
+"monitor.meter.draw" = "GPU 绘制";
+"monitor.save_logs" = "保存日志文件";
+"monitor.reveal_logs.help" = "在访达中显示日志文件";
+"monitor.verdict.no_frames" = "渲染循环正在运行，但 ScreenCaptureKit 未传递任何画面帧。";
+"monitor.verdict.no_window" = "此时间窗口内无捕获也无输出。";
+"monitor.verdict.not_presented" = "已捕获到帧，但没有任何帧被呈现。";
+"monitor.verdict.fg_off_repeating" = "帧生成已关闭，输出仅在重复旧帧。";
+"monitor.verdict.fg_off_ok" = "帧生成已关闭，输出为捕获的原始帧（可能经过缩放）。";
+"monitor.verdict.repeating" = "输出正在重复上一帧，此窗口内未构建新的插值帧。";
+"monitor.verdict.vision_busy" = "光流帧正在输出，但上一组光流仍在计算，Vision 丢弃了大多数新请求（滞后 %d 帧）。";
+"monitor.log.filter.events" = "事件";
+"monitor.log.filter.all" = "全部";
+"monitor.log.filter.issues" = "问题";
+"monitor.log.empty.issues" = "暂无问题。";
+"monitor.log.empty.events" = "暂无事件。";
+
+/* 输出 HUD 悬浮窗 */
+"hud.source" = "源画面";
+"hud.capture" = "捕获";
+"hud.generated" = "生成";
+"hud.output" = "输出";
+"hud.resolution" = "分辨率";
+"hud.fg_off" = "插帧关";
+"hud.fg_active" = "插帧中";
+"hud.fg_idle" = "插帧待机";
+"hud.inactive" = "未在处理";
+"hud.active" = "处理中";
+"hud.scale_format" = "比例 %.2f×";
+"hud.throttling" = "%@ · 源应用正在降频节流，请保持其可见或改用显示器模式。";
+"hud.smaller_output" = "%@ · 输出窗口小于源画面，未执行放大。";
+"hud.paused" = "%@ · 源画面已暂停或被隐藏。";
+"hud.raise_target" = "%@ · 请提高目标 FPS 或保持源窗口可见。";
+
+/* 捕获源与错误 */
+"source.display_format" = "显示器 %d • ID %u • %dx%d";
+"source.unknown_app" = "未知应用";
+"source.untitled_window" = "未命名窗口";
+"source.fullscreen_suffix" = "（全屏）";
+"capture.error.stalled" = "源画面已停止输出帧，窗口可能已变化（例如切换全屏）。请尝试刷新捕获源或切换到显示器捕获。";
+
+/* v1.3.3 SwiftUI 界面 */
+"common.back" = "返回";
+"common.ok" = "好";
+"common.open" = "已展开";
+"common.closed" = "已收起";
+"topbar.more_profiles" = "更多配置";
+"topbar.more" = "更多";
+"panel.source.front_window" = "最前方窗口";
+"hero.summary" = "%@，%@ · %.2f×";
+"hero.stats_on_screen" = "画面统计";
+"hero.stats_on_screen.help" = "在缩放画面角落显示实时帧率";
+"hero.frames_per_second" = "帧/秒";
+"hero.planned_a11y" = "每秒捕获 %d 帧，输出 %d 帧";
+"hero.live.captured" = "已捕获";
+"hero.live.on_screen" = "屏幕输出";
+"hero.start.help" = "开始缩放（空格）";
+"hero.stop.help" = "停止缩放（空格）";
+"controls.no_displays" = "未找到显示器";
+"controls.no_windows" = "未找到窗口";
+"controls.capture_rate.help" = "每秒保留的最大帧数，请尽量与源画面一致。";
+"controls.fg_off_note" = "按原样显示源画面";
+"controls.fg_output_note" = "%d × %d = %d 帧/秒";
+"controls.artifact_guard.help" = "在中间帧中保持大面积和高速物体完整。“强”在极难场景会更贴近真实帧（更干净，略微降低流畅感）；“关闭”仅使用光流。";
+"controls.engine.help" = "使用 MetalDuck 自有引擎，或从你的 Lossless.dll 加载 Lossless Scaling 着色器。";
+"controls.dynres.subtitle" = "渲染超时自动降低比例";
+"lossless.open_steam" = "打开 Steam";
+"lossless.open_steam.help" = "打开 Steam 控制台并复制下载命令，切回 MetalDuck 时会自动导入。";
+"lossless.copy_command" = "复制命令";
+"lossless.copy_command.help" = "将此命令粘贴到 Steam 控制台：%@";
+"guide.step.window" = "你的窗口";
+"guide.step.motion" = "追踪运动";
+"guide.step.build" = "生成帧";
+"guide.step.scale" = "放大画面";
+"guide.step.screen" = "你的屏幕";
+"guide.topic.capture.body_v133" = "“自动”“窗口”“显示器”用于选择捕获对象。“捕获帧率”控制 MetalDuck 每秒采集多少帧。更大的队列可以缓冲更多帧，避免源画面偶发卡顿导致掉帧，但会增加一点延迟。";
+"guide.topic.session.body_v133" = "首次点击“开始”会要求你设置停止快捷键。之后点击“开始”即可启动缩放。菜单栏图标无论是否正在插帧都可以停止缩放，⌃⌥⌘⎋ 也始终有效。“画面统计”会在画面角落显示捕获、生成与输出 FPS。";
+"settings.shortcut.heading" = "从任意应用启停";
+"settings.shortcut.subheading" = "在全屏观看或游玩时同样有效。";
+"settings.shortcut.none" = "尚未设置快捷键";
+"settings.shortcut.record_new" = "重新录制";
+"settings.shortcut.note" = "请使用带 ⌘、⌥、⌃ 或 ⇧ 的组合键，或功能键。Delete 清除，Esc 取消。";
+"settings.emergency.heading" = "紧急停止";
+"settings.emergency.subheading" = "随时随地强制停止缩放。";
+"settings.emergency.note" = "此快捷键不可修改或关闭。";
+"monitor.chart.title" = "最近一分钟输出帧率";
+"monitor.chart.goal" = "目标：%d";
+"monitor.chart.waiting_first" = "正在等待首批数据";
+"monitor.chart.press_start" = "点击“开始”查看实时数据";
+"monitor.chart.a11y" = "屏幕输出 %d 帧/秒，已捕获 %d 帧/秒，目标 %d";
+"monitor.chart.no_data" = "暂无实时数据";
+"monitor.moment.title" = "每一刻的帧构成";
+"monitor.moment.built" = "运动生成";
+"monitor.moment.captured" = "真实捕获";
+"monitor.moment.on_screen" = "屏幕输出";
+"monitor.moment.repeated" = "重复帧";
+"monitor.moment.only_real" = "仅显示真实捕获帧。";
+"monitor.moment.repeats" = "每秒重复 %d 轮。";
+"monitor.moment.all_built" = "每一帧都落在两次捕获之间，因此全部由运动生成。";
+"monitor.tile.real" = "真实";
+"monitor.tile.built" = "生成";
+"monitor.gauge.motion" = "运动搜索";
+"monitor.gauge.motion_note" = "捕获间隔 %.0f ms";
+"monitor.gauge.draw_note" = "每帧预算 %.1f ms";
+"monitor.gauge.draw_slowest" = "，最慢 %.1f";
+"monitor.gauge.whole_mac" = "整机";
+"monitor.gauge.memory_note" = "MetalDuck，总内存 %.0f GB";
+"monitor.gauge.lost" = "丢失帧";
+"monitor.gauge.lost_note" = "捕获丢帧、搜索跳过";
+"monitor.state.in_time" = "充裕";
+"monitor.state.close" = "接近";
+"monitor.state.late" = "偏慢";
+"monitor.state.low" = "较低";
+"monitor.state.busy" = "繁忙";
+"monitor.state.raised" = "偏高";
+"monitor.state.high" = "较高";
+"monitor.state.none" = "无";
+"monitor.state.some" = "少量";
+"monitor.state.many" = "较多";
+"monitor.verdict.nothing_running" = "当前未运行。";
+"monitor.verdict.starting" = "正在启动，1 秒后显示首批数据。";
+"monitor.verdict.source_slow" = "源画面每秒仅发送 %d 个新帧，静止或低帧率画面属正常现象。";
+"monitor.verdict.smooth" = "运行流畅，画面以满帧率输出到屏幕。";
+"monitor.verdict.below_goal" = "正在运行，但低于目标帧率，可尝试调低倍率或缩放比例。";
+"monitor.verdict.only_captured" = "帧生成已开启，但目前仅显示了捕获帧（运动分析未能及时就绪）。";
+"monitor.verdict.ok_v133" = "光流变形正在生成帧（生成 %d，重复 %d）。";
+"monitor.delete_logs_size" = "删除已保存日志文件（%@）";
+"monitor.save_logs_size" = "保存日志文件，%@";

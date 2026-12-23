@@ -11,8 +11,8 @@ final class OutputViewController: NSViewController {
     private let captureFPSLabel = OutputViewController.valueLabel()
     private let outputFPSLabel = OutputViewController.valueLabel()
     private let resolutionLabel = OutputViewController.valueLabel()
-    private let frameGenerationBadge = GlassLabel.make("FG OFF", font: GlassFont.sidebarHeader, color: .secondaryLabelColor)
-    private let detailLabel = GlassLabel.make("Processing inactive", font: GlassFont.caption, color: .secondaryLabelColor)
+    private let frameGenerationBadge = GlassLabel.make(L10n.string("hud.fg_off"), font: GlassFont.sidebarHeader, color: .secondaryLabelColor)
+    private let detailLabel = GlassLabel.make(L10n.string("hud.inactive"), font: GlassFont.caption, color: .secondaryLabelColor)
 
     init(device: MTLDevice) {
         let view = MTKView(frame: .zero, device: device)
@@ -49,11 +49,11 @@ final class OutputViewController: NSViewController {
         header.alignment = .centerY
 
         let grid = NSGridView(views: [
-            [Self.captionLabel("Source"), sourceFPSLabel],
-            [Self.captionLabel("Capture"), captureFPSLabel],
-            [Self.captionLabel("Generated"), generatedFPSLabel],
-            [Self.captionLabel("Output"), outputFPSLabel],
-            [Self.captionLabel("Resolution"), resolutionLabel]
+            [Self.captionLabel(L10n.string("hud.source")), sourceFPSLabel],
+            [Self.captionLabel(L10n.string("hud.capture")), captureFPSLabel],
+            [Self.captionLabel(L10n.string("hud.generated")), generatedFPSLabel],
+            [Self.captionLabel(L10n.string("hud.output")), outputFPSLabel],
+            [Self.captionLabel(L10n.string("hud.resolution")), resolutionLabel]
         ])
         grid.translatesAutoresizingMaskIntoConstraints = false
         grid.rowSpacing = 5
@@ -110,24 +110,24 @@ final class OutputViewController: NSViewController {
         resolutionLabel.stringValue = "\(Int(stats.inputSize.width))×\(Int(stats.inputSize.height)) → \(Int(stats.outputSize.width))×\(Int(stats.outputSize.height))"
 
         if !stats.frameGenerationEnabled {
-            setBadge("FG OFF", color: .secondaryLabelColor)
+            setBadge(L10n.string("hud.fg_off"), color: .secondaryLabelColor)
         } else if stats.generatedFPS > 0.5 {
-            setBadge("FG ACTIVE", color: .systemGreen)
+            setBadge(L10n.string("hud.fg_active"), color: .systemGreen)
         } else {
-            setBadge("FG IDLE", color: .systemOrange)
+            setBadge(L10n.string("hud.fg_idle"), color: .systemOrange)
         }
 
-        let scale = String(format: "Scale %.2f×", stats.effectiveScale)
+        let scale = L10n.string("hud.scale_format", stats.effectiveScale)
         if stats.isRunning, stats.captureFPS > 20.0, stats.sourceFPS < (stats.captureFPS * 0.7) {
-            detailLabel.stringValue = "\(scale) · Source app is throttling. Keep it visible or use Display mode."
+            detailLabel.stringValue = L10n.string("hud.throttling", scale)
         } else if stats.outputSize.width < stats.inputSize.width || stats.outputSize.height < stats.inputSize.height {
-            detailLabel.stringValue = "\(scale) · Output window is smaller than the source, so nothing is upscaled."
+            detailLabel.stringValue = L10n.string("hud.smaller_output", scale)
         } else if stats.isRunning, stats.sourceFPS < 12.0, stats.captureFPS < 12.0 {
-            detailLabel.stringValue = "\(scale) · Source is paused or hidden."
+            detailLabel.stringValue = L10n.string("hud.paused", scale)
         } else if stats.frameGenerationEnabled, stats.generatedFPS < 0.5, stats.presentFPS <= (stats.sourceFPS + 1.0) {
-            detailLabel.stringValue = "\(scale) · Raise the target FPS or keep the source visible."
+            detailLabel.stringValue = L10n.string("hud.raise_target", scale)
         } else {
-            detailLabel.stringValue = "\(scale) · Processing active"
+            detailLabel.stringValue = "\(scale) · \(L10n.string("hud.active"))"
         }
     }
 
@@ -136,8 +136,8 @@ final class OutputViewController: NSViewController {
         for label in [sourceFPSLabel, captureFPSLabel, generatedFPSLabel, outputFPSLabel, resolutionLabel] {
             label.stringValue = "—"
         }
-        setBadge("FG OFF", color: .secondaryLabelColor)
-        detailLabel.stringValue = "Processing inactive"
+        setBadge(L10n.string("hud.fg_off"), color: .secondaryLabelColor)
+        detailLabel.stringValue = L10n.string("hud.inactive")
     }
 
     func setTelemetryVisible(_ visible: Bool, animated: Bool) {

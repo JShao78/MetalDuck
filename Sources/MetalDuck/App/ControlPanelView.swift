@@ -8,9 +8,9 @@ enum CaptureModeChoice: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .automatic: return "Auto"
-        case .window: return "Window"
-        case .display: return "Display"
+        case .automatic: return L10n.string("capture_mode.short.automatic")
+        case .window: return L10n.string("capture_mode.short.window")
+        case .display: return L10n.string("capture_mode.short.display")
         }
     }
 }

@@ -12,7 +12,7 @@ final class StopShortcutViewController: NSViewController {
 
     init(settingsStore: SettingsStore) {
         self.settingsStore = settingsStore
-        startButton = GlassButton.push("Start", target: nil, action: nil)
+        startButton = GlassButton.push(L10n.string("common.start"), target: nil, action: nil)
         super.init(nibName: nil, bundle: nil)
         startButton.target = self
         startButton.action = #selector(handleStart)
@@ -34,7 +34,7 @@ final class StopShortcutViewController: NSViewController {
         refreshStartButton()
 
         let hint = GlassLabel.make(
-            "\(ShortcutManager.panicDisplay) always stops scaling too. The MetalDuck icon in the menu bar does as well.",
+            L10n.string("stop_shortcut.hint", ShortcutManager.panicDisplay),
             font: GlassFont.caption,
             color: .tertiaryLabelColor
         )
@@ -51,11 +51,11 @@ final class StopShortcutViewController: NSViewController {
         view = GlassSheet.makeView(
             width: 420,
             symbol: "keyboard",
-            title: "Set a stop shortcut",
-            message: "The scaled picture can cover this window. Choose a shortcut now, so you can turn scaling off from any app.",
+            title: L10n.string("stop_shortcut.title"),
+            message: L10n.string("stop_shortcut.message"),
             body: body,
             buttons: [
-                GlassButton.push("Cancel", target: self, action: #selector(handleCancel), isCancel: true),
+                GlassButton.push(L10n.string("common.cancel"), target: self, action: #selector(handleCancel), isCancel: true),
                 startButton
             ]
         )
@@ -148,7 +148,7 @@ final class ShortcutRecorderField: NSButton {
 
     private func updateAppearance() {
         if isRecording {
-            title = "Press a shortcut…"
+            title = L10n.string("shortcut.recording")
             bezelColor = .controlAccentColor
             contentTintColor = .white
         } else if let shortcut, shortcut.keyCode != nil {
@@ -156,7 +156,7 @@ final class ShortcutRecorderField: NSButton {
             bezelColor = nil
             contentTintColor = nil
         } else {
-            title = "Record Shortcut"
+            title = L10n.string("shortcut.record")
             bezelColor = nil
             contentTintColor = .secondaryLabelColor
         }

@@ -42,7 +42,7 @@ enum CaptureSourceCatalogProvider {
             .sorted { $0.displayID < $1.displayID }
             .enumerated()
             .map { index, display in
-                let title = "Display \(index + 1) • ID \(display.displayID) • \(display.width)x\(display.height)"
+                let title = L10n.string("source.display_format", index + 1, display.displayID, display.width, display.height)
                 return CaptureDisplaySource(displayID: display.displayID, title: title)
             }
 
@@ -61,10 +61,10 @@ enum CaptureSourceCatalogProvider {
             }
             .prefix(120)
             .map { window in
-                let appName = window.owningApplication?.applicationName ?? "Unknown App"
+                let appName = window.owningApplication?.applicationName ?? L10n.string("source.unknown_app")
                 let trimmedWindowTitle = window.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                let baseTitle = trimmedWindowTitle.isEmpty ? "Untitled Window" : trimmedWindowTitle
-                let fullScreen = ScreenCaptureKitCaptureService.fillsDisplay(window.frame) ? " (full screen)" : ""
+                let baseTitle = trimmedWindowTitle.isEmpty ? L10n.string("source.untitled_window") : trimmedWindowTitle
+                let fullScreen = ScreenCaptureKitCaptureService.fillsDisplay(window.frame) ? L10n.string("source.fullscreen_suffix") : ""
                 let title = "\(appName) • \(baseTitle)\(fullScreen)"
                 return CaptureWindowSource(windowID: window.windowID, title: title)
             }
@@ -79,7 +79,7 @@ enum CaptureSourceCatalogProvider {
             .map { index, displayID in
                 let width = CGDisplayPixelsWide(displayID)
                 let height = CGDisplayPixelsHigh(displayID)
-                let title = "Display \(index + 1) • ID \(displayID) • \(width)x\(height)"
+                let title = L10n.string("source.display_format", index + 1, displayID, width, height)
                 return CaptureDisplaySource(displayID: displayID, title: title)
             }
 
@@ -95,11 +95,11 @@ enum CaptureSourceCatalogProvider {
                     return nil
                 }
 
-                let owner = (info[kCGWindowOwnerName as String] as? String) ?? "Unknown App"
+                let owner = (info[kCGWindowOwnerName as String] as? String) ?? L10n.string("source.unknown_app")
                 let windowName = (info[kCGWindowName as String] as? String).flatMap { text in
                     let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
                     return cleaned.isEmpty ? nil : cleaned
-                } ?? "Untitled Window"
+                } ?? L10n.string("source.untitled_window")
 
                 return CaptureWindowSource(
                     windowID: CGWindowID(rawID.uint32Value),

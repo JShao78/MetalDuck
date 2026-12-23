@@ -14,7 +14,7 @@ final class RenameProfileViewController: NSViewController {
     private let nameField: NSTextField
 
     init(currentName: String) {
-        nameField = GlassSheet.textField(value: currentName, placeholder: "Profile name")
+        nameField = GlassSheet.textField(value: currentName, placeholder: L10n.string("profile.name_placeholder"))
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -27,12 +27,12 @@ final class RenameProfileViewController: NSViewController {
         view = GlassSheet.makeView(
             width: 380,
             symbol: "pencil",
-            title: "Rename Profile",
-            message: "Choose a new name for this profile.",
+            title: L10n.string("profile.rename.title"),
+            message: L10n.string("profile.rename.message"),
             body: nameField,
             buttons: [
-                GlassButton.push("Cancel", target: self, action: #selector(handleCancel), isCancel: true),
-                GlassButton.push("Save", target: self, action: #selector(handleRename), isDefault: true)
+                GlassButton.push(L10n.string("common.cancel"), target: self, action: #selector(handleCancel), isCancel: true),
+                GlassButton.push(L10n.string("profile.rename.save"), target: self, action: #selector(handleRename), isDefault: true)
             ]
         )
     }

@@ -20,11 +20,11 @@ enum LosslessScalingLibrary {
         var errorDescription: String? {
             switch self {
             case .unreadable:
-                return "The file could not be read."
+                return L10n.string("lossless.error.unreadable")
             case .wrongFile(let name):
-                return "\(name) is not the frame generation library. Choose Lossless.dll from the same folder."
+                return L10n.string("lossless.error.wrong_file", name)
             case .notWindowsBinary:
-                return "This is not a Windows DLL. Choose the Lossless.dll that Steam downloaded."
+                return L10n.string("lossless.error.not_dll")
             }
         }
     }

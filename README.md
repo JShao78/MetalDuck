@@ -16,7 +16,8 @@
 
 <p align="center">
   <a href="https://metalduck-production.up.railway.app">Website</a> ·
-  <a href="https://github.com/Nycolazs/MetalDuck/releases/latest">Download</a>
+  <a href="https://github.com/Nycolazs/MetalDuck/releases/latest">Download</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 MetalDuck captures a window or a display, builds the frames in between the ones it captured, and can scale the picture with MetalFX before showing it in its own overlay. It is made for games, films, video, and anime playing on an Apple silicon Mac.

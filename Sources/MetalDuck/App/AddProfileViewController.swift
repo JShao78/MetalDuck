@@ -11,18 +11,21 @@ protocol AddProfileViewControllerDelegate: AnyObject {
 final class AddProfileViewController: NSViewController {
     weak var delegate: AddProfileViewControllerDelegate?
 
-    private let nameField = GlassSheet.textField(value: "Custom Profile", placeholder: "Profile name")
+    private let nameField = GlassSheet.textField(
+        value: L10n.string("profile.custom_default_name"),
+        placeholder: L10n.string("profile.name_placeholder")
+    )
 
     override func loadView() {
         view = GlassSheet.makeView(
             width: 380,
             symbol: "square.and.arrow.down",
-            title: "New Profile",
-            message: "Saves the current capture, scaling, and frame generation settings under a new name.",
+            title: L10n.string("profile.add.title"),
+            message: L10n.string("profile.add.message"),
             body: nameField,
             buttons: [
-                GlassButton.push("Cancel", target: self, action: #selector(handleCancel), isCancel: true),
-                GlassButton.push("Create", target: self, action: #selector(handleCreate), isDefault: true)
+                GlassButton.push(L10n.string("common.cancel"), target: self, action: #selector(handleCancel), isCancel: true),
+                GlassButton.push(L10n.string("profile.add.create"), target: self, action: #selector(handleCreate), isDefault: true)
             ]
         )
     }

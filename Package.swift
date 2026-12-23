@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "MetalDuck",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v15)
     ],
@@ -26,7 +27,8 @@ let package = Package(
             ],
             resources: [
                 .process("Assets"),
-                .process("Rendering/Shaders")
+                .process("Rendering/Shaders"),
+                .process("Resources")
             ]
         ),
         .testTarget(

@@ -11,7 +11,7 @@ enum CaptureStaleError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .framesStalled:
-            return "Source stopped delivering frames. The window may have changed (e.g. fullscreen). Try refreshing sources or switching to Display capture."
+            return L10n.string("capture.error.stalled")
         }
     }
 }

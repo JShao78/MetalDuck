@@ -8,38 +8,40 @@ private struct GuideTopic {
     /// Steps of the strip this topic is about.
     let steps: Set<Int>
 
-    static let all: [GuideTopic] = [
-        GuideTopic(
-            title: "Capture",
-            affects: "Decides the frames everything else works from.",
-            body: "Auto, Window and Display pick what is captured. Capture rate is how many of its frames MetalDuck takes each second. A deeper queue holds a few back, so a hitch in the source does not drop the picture, at the cost of a little delay.",
-            steps: [0]
-        ),
-        GuideTopic(
-            title: "Frame generation",
-            affects: "Multiplies the capture rate. It does not have its own fps.",
-            body: "Off shows each captured frame as it arrived. 2×, 3× and 4× draw that many frames for every one captured, inventing the ones in between by following the motion between two real captures. That needs the next capture first, so the picture trails the source by roughly one capture plus a few milliseconds. The output rate is always capture × multiplier, so 30 fps at 2× is 60 fps.",
-            steps: [1, 2]
-        ),
-        GuideTopic(
-            title: "Scaling",
-            affects: "Changes how large and how sharp the picture is drawn.",
-            body: "Fit to output sizes the picture to the output window first. Scale factor then multiplies that size. MetalFX Spatial rebuilds detail; Native Linear only resamples and costs less. Sharpness runs after the resize.",
-            steps: [3]
-        ),
-        GuideTopic(
-            title: "Dynamic resolution",
-            affects: "Gives back size when the output cannot keep up.",
-            body: "When drawing falls behind the output rate, the render scale slides down between Minimum and Maximum, then climbs back. The picture gets slightly smaller instead of stuttering.",
-            steps: [3]
-        ),
-        GuideTopic(
-            title: "Start and stop",
-            affects: "Runs the chain, and lets you leave it from anywhere.",
-            body: "The first Start asks you to choose a stop shortcut. After that, Start begins scaling. The menu-bar icon stops it whether or not generation is running, and ⌃⌥⌘⎋ always stops it. Stats on screen draws captured, generated and shown fps on the picture.",
-            steps: [0, 1, 2, 3, 4]
-        )
-    ]
+    static var all: [GuideTopic] {
+        [
+            GuideTopic(
+                title: L10n.string("guide.topic.capture.title"),
+                affects: L10n.string("guide.topic.capture.affects"),
+                body: L10n.string("guide.topic.capture.body_v133"),
+                steps: [0]
+            ),
+            GuideTopic(
+                title: L10n.string("guide.topic.fg.title"),
+                affects: L10n.string("guide.topic.fg.affects"),
+                body: L10n.string("guide.topic.fg.body"),
+                steps: [1, 2]
+            ),
+            GuideTopic(
+                title: L10n.string("guide.topic.scaling.title"),
+                affects: L10n.string("guide.topic.scaling.affects"),
+                body: L10n.string("guide.topic.scaling.body"),
+                steps: [3]
+            ),
+            GuideTopic(
+                title: L10n.string("guide.topic.dynres.title"),
+                affects: L10n.string("guide.topic.dynres.affects"),
+                body: L10n.string("guide.topic.dynres.body"),
+                steps: [3]
+            ),
+            GuideTopic(
+                title: L10n.string("guide.topic.session.title"),
+                affects: L10n.string("guide.topic.session.affects"),
+                body: L10n.string("guide.topic.session.body_v133"),
+                steps: [0, 1, 2, 3, 4]
+            )
+        ]
+    }
 }
 
 struct GuidePage: View {
@@ -48,15 +50,18 @@ struct GuidePage: View {
 
     private static let repository = URL(string: "https://github.com/Nycolazs/MetalDuck")!
     private let steps = [
-        ("macwindow", "Your window"), ("arrow.left.and.right", "Follow the motion"), ("sparkles", "Build frames"),
-        ("arrow.up.left.and.arrow.down.right", "Scale up"), ("display", "Your screen")
+        ("macwindow", L10n.string("guide.step.window")),
+        ("arrow.left.and.right", L10n.string("guide.step.motion")),
+        ("sparkles", L10n.string("guide.step.build")),
+        ("arrow.up.left.and.arrow.down.right", L10n.string("guide.step.scale")),
+        ("display", L10n.string("guide.step.screen"))
     ]
 
     var body: some View {
         VStack(spacing: 14) {
-            PageHeader(model: model, title: "Guide", line: "Each step only sees what the one before it made.") {
+            PageHeader(model: model, title: L10n.string("guide.title"), line: L10n.string("guide.subtitle")) {
                 PillButton(title: "GitHub", symbol: "arrow.up.forward", symbolTrails: true) { NSWorkspace.shared.open(Self.repository) }
-                    .help("Open the MetalDuck repository")
+                    .help(L10n.string("guide.github.help"))
             }
             .reveal(0)
             strip.reveal(1)

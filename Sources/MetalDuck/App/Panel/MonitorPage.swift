@@ -94,7 +94,7 @@ struct MonitorPage: View {
     var body: some View {
         let verdict = MonitorVerdict(model: model, stats: now)
         VStack(spacing: 14) {
-            PageHeader(model: model, title: "Monitor", line: verdict.line, tone: verdict.color) {}.reveal(0)
+            PageHeader(model: model, title: L10n.string("monitor.title"), line: verdict.line, tone: verdict.color) {}.reveal(0)
             HStack(spacing: 14) {
                 chartPanel
                 momentPanel
@@ -110,9 +110,9 @@ struct MonitorPage: View {
     private var chartPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Frames on screen, last minute").font(.system(size: 14, weight: .semibold))
+                Text(L10n.string("monitor.chart.title")).font(.system(size: 14, weight: .semibold))
                 Spacer()
-                Text("Goal: \(model.outputRate)").font(.system(size: 12.5)).monospacedDigit().foregroundStyle(Tone.text(0.7))
+                Text(L10n.string("monitor.chart.goal", model.outputRate)).font(.system(size: 12.5)).monospacedDigit().foregroundStyle(Tone.text(0.7))
             }
             FillIn(delay: 0.25, duration: 0.9) { progress in
                 RateChart(
@@ -130,16 +130,16 @@ struct MonitorPage: View {
 
     private var momentPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("How each moment is made").font(.system(size: 14, weight: .semibold))
+            Text(L10n.string("monitor.moment.title")).font(.system(size: 14, weight: .semibold))
             FillIn(delay: 0.3, duration: 0.7) { FrameTiles(count: model.multiplier, startsReal: showsReal, isOn: now != nil, progress: $0) }
             Text(momentNote)
                 .font(.system(size: 12.5)).foregroundStyle(Tone.text(0.72)).padding(.bottom, 3)
             VStack(spacing: 8) {
                 HStack {
-                    count(Tone.built, now?.flowFrames, "built by motion")
-                    count(Tone.capture, now?.passthroughFrames, "captured")
+                    count(Tone.built, now?.flowFrames, L10n.string("monitor.moment.built"))
+                    count(Tone.capture, now?.passthroughFrames, L10n.string("monitor.moment.captured"))
                 }
-                count(Tone.veil(0.2, 0.2), now?.repeatedFrames, "repeated")
+                count(Tone.veil(0.2, 0.2), now?.repeatedFrames, L10n.string("monitor.moment.repeated"))
             }
         }
         .padding(18).frame(width: 350).frame(maxHeight: .infinity, alignment: .top).panel()
@@ -152,8 +152,10 @@ struct MonitorPage: View {
     }
 
     private var momentNote: String {
-        if model.multiplier == 1 { return "Only real frames are shown." }
-        return showsReal ? "Repeats \(Int(model.captureRate)) times a second." : "Every frame falls between two captures, so all are built."
+        if model.multiplier == 1 { return L10n.string("monitor.moment.only_real") }
+        return showsReal
+            ? L10n.string("monitor.moment.repeats", Int(model.captureRate))
+            : L10n.string("monitor.moment.all_built")
     }
 
     private func count(_ color: Color, _ value: Int?, _ name: String) -> some View {
@@ -173,28 +175,32 @@ struct MonitorPage: View {
         let lost = now.map { $0.captureDrops + $0.visionBusySkipped }
         return HStack(spacing: 14) {
             LoadGauge(
-                title: "Motion search", value: search.map { String(format: "%.0f ms", $0) }, share: (search ?? 0) / captureGap,
-                words: ("In time", "Close", "Late"), limits: (0.9, 1.05),
-                note: model.multiplier > 1 ? String(format: "%.0f ms between captures", captureGap) : "Frame generation is off"
+                title: L10n.string("monitor.gauge.motion"), value: search.map { String(format: "%.0f ms", $0) }, share: (search ?? 0) / captureGap,
+                words: (L10n.string("monitor.state.in_time"), L10n.string("monitor.state.close"), L10n.string("monitor.state.late")), limits: (0.9, 1.05),
+                note: model.multiplier > 1 ? L10n.string("monitor.gauge.motion_note", captureGap) : L10n.string("panel.metric.fg_off")
             ).reveal(2)
             LoadGauge(
-                title: "GPU draw", value: now.map { String(format: "%.1f ms", $0.drawAverageMilliseconds) },
-                share: (now?.drawAverageMilliseconds ?? 0) / frameGap, words: ("In time", "Close", "Late"), limits: (0.85, 1),
-                note: String(format: "%.1f ms a frame", frameGap) + (now.map { String(format: ", slowest %.1f", $0.drawMaxMilliseconds) } ?? "")
+                title: L10n.string("monitor.meter.draw"), value: now.map { String(format: "%.1f ms", $0.drawAverageMilliseconds) },
+                share: (now?.drawAverageMilliseconds ?? 0) / frameGap,
+                words: (L10n.string("monitor.state.in_time"), L10n.string("monitor.state.close"), L10n.string("monitor.state.late")), limits: (0.85, 1),
+                note: L10n.string("monitor.gauge.draw_note", frameGap) + (now.map { L10n.string("monitor.gauge.draw_slowest", $0.drawMaxMilliseconds) } ?? "")
             ).reveal(3)
             LoadGauge(
-                title: "CPU", value: feed.load.systemCPU >= 0 ? String(format: "%.0f%%", feed.load.systemCPU) : nil,
-                share: feed.load.systemCPU / 100, words: ("Low", "Busy", "High"), limits: (0.6, 0.85),
-                note: "Whole Mac"
+                title: L10n.string("monitor.card.cpu"), value: feed.load.systemCPU >= 0 ? String(format: "%.0f%%", feed.load.systemCPU) : nil,
+                share: feed.load.systemCPU / 100,
+                words: (L10n.string("monitor.state.low"), L10n.string("monitor.state.busy"), L10n.string("monitor.state.high")), limits: (0.6, 0.85),
+                note: L10n.string("monitor.gauge.whole_mac")
             ).reveal(4)
             LoadGauge(
-                title: "Memory", value: feed.load.residentMB > 0 ? String(format: "%.0f MB", feed.load.residentMB) : nil,
-                share: feed.load.residentMB / memory, words: ("Low", "Raised", "High"), limits: (0.1, 0.25),
-                note: String(format: "MetalDuck, of %.0f GB", memory / 1024)
+                title: L10n.string("monitor.meter.memory"), value: feed.load.residentMB > 0 ? String(format: "%.0f MB", feed.load.residentMB) : nil,
+                share: feed.load.residentMB / memory,
+                words: (L10n.string("monitor.state.low"), L10n.string("monitor.state.raised"), L10n.string("monitor.state.high")), limits: (0.1, 0.25),
+                note: L10n.string("monitor.gauge.memory_note", memory / 1024)
             ).reveal(5)
             LoadGauge(
-                title: "Lost frames", value: lost.map { "\($0)" }, share: Double(lost ?? 0) / max(model.captureRate, 1),
-                words: ("None", "Some", "Many"), limits: (0.001, 0.2), note: "Capture drops, search skips"
+                title: L10n.string("monitor.gauge.lost"), value: lost.map { "\($0)" }, share: Double(lost ?? 0) / max(model.captureRate, 1),
+                words: (L10n.string("monitor.state.none"), L10n.string("monitor.state.some"), L10n.string("monitor.state.many")), limits: (0.001, 0.2),
+                note: L10n.string("monitor.gauge.lost_note")
             ).reveal(6)
         }
     }
@@ -207,22 +213,22 @@ private struct MonitorVerdict {
     var color = Tone.text(0.7)
 
     init(model: PanelModel, stats: PipelineLiveStats?) {
-        guard model.isRunning else { line = "Nothing is running."; return }
-        guard let stats else { line = "Starting. The first numbers arrive in a second."; return }
+        guard model.isRunning else { line = L10n.string("monitor.verdict.nothing_running"); return }
+        guard let stats else { line = L10n.string("monitor.verdict.starting"); return }
         let verdict = stats.verdict
         if verdict.hasPrefix("NOT WORKING") {
-            line = Self.sentence(verdict)
+            line = stats.localizedVerdict
             color = Tone.problem
         } else if stats.captureFPS < model.captureRate * 0.7 {
-            line = "The source sends \(Int(stats.captureFPS.rounded())) new frames a second. That is normal for a still or slow picture."
+            line = L10n.string("monitor.verdict.source_slow", Int(stats.captureFPS.rounded()))
         } else if verdict.hasPrefix("WORKING —"), stats.outputFPS >= Double(model.outputRate) * 0.9 {
-            line = "Running smoothly. The picture reaches the screen at the full rate."
+            line = L10n.string("monitor.verdict.smooth")
             color = Tone.good
         } else if verdict.hasPrefix("WORKING —") {
-            line = "Working, but below the goal. Try a lower multiplier or scale factor."
+            line = L10n.string("monitor.verdict.below_goal")
             color = Tone.warning
         } else {
-            line = Self.sentence(verdict)
+            line = stats.localizedVerdict
             color = Tone.warning
         }
     }
@@ -253,7 +259,7 @@ private struct FrameTiles: View {
                 let arrived = min(max(progress * Double(count + 1) - Double(index), 0), 1)
                 VStack(spacing: 5) {
                     Image(systemName: isReal ? "macwindow" : "sparkles").font(.system(size: 16, weight: .medium))
-                    Text(isReal ? "Real" : "Built").font(.system(size: 12, weight: .medium))
+                    Text(isReal ? L10n.string("monitor.tile.real") : L10n.string("monitor.tile.built")).font(.system(size: 12, weight: .medium))
                 }
                 .foregroundStyle(Tone.text(isOn ? 1 : 0.55))
                 .frame(maxWidth: .infinity).frame(height: 66)
@@ -294,7 +300,7 @@ private struct RateChart: View {
                     dot(Tone.built).position(x: area.size.width, y: y(shown.last ?? 0))
                     dot(Tone.capture).position(x: area.size.width, y: y(captured.last ?? 0))
                 } else {
-                    Text(isStarting ? "Waiting for the first numbers" : "Press Start to see live numbers")
+                    Text(isStarting ? L10n.string("monitor.chart.waiting_first") : L10n.string("monitor.chart.press_start"))
                         .font(.system(size: 13)).foregroundStyle(Tone.text(0.7))
                         .padding(.horizontal, 10).background(.clear)
                         .position(x: area.size.width / 2, y: y(goal * 0.75))
@@ -306,16 +312,16 @@ private struct RateChart: View {
                     let y = { (value: Double) in area.size.height * (1 - value / top) }
                     let upper = min(max(y(shown.last ?? 0), 18), area.size.height - 62)
                     let lower = min(max(y(captured.last ?? 0), upper + 42), area.size.height - 18)
-                    label(shown.last, "on screen", Tone.built).position(x: 33, y: upper)
-                    label(captured.last, "captured", Tone.capture).position(x: 33, y: lower)
+                    label(shown.last, L10n.string("monitor.moment.on_screen"), Tone.built).position(x: 33, y: upper)
+                    label(captured.last, L10n.string("monitor.moment.captured"), Tone.capture).position(x: 33, y: lower)
                 }
             }
             .frame(width: 66)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isLive
-            ? "\(Int(shown.last ?? 0)) frames a second on screen, \(Int(captured.last ?? 0)) captured, goal \(Int(goal))"
-            : "No live numbers")
+            ? L10n.string("monitor.chart.a11y", Int(shown.last ?? 0), Int(captured.last ?? 0), Int(goal))
+            : L10n.string("monitor.chart.no_data"))
     }
 
     private func series(_ values: [Double], _ top: Double, _ color: Color) -> some View {
@@ -418,7 +424,16 @@ private struct LoadGauge: View {
 // MARK: - Event log
 
 private struct EventLog: View {
-    enum Filter: String, CaseIterable { case events = "Events", all = "All", issues = "Issues" }
+    enum Filter: CaseIterable {
+        case events, all, issues
+        var title: String {
+            switch self {
+            case .events: return L10n.string("monitor.log.filter.events")
+            case .all: return L10n.string("monitor.log.filter.all")
+            case .issues: return L10n.string("monitor.log.filter.issues")
+            }
+        }
+    }
 
     let feed: MonitorFeed
     @Binding var isOpen: Bool
@@ -432,24 +447,24 @@ private struct EventLog: View {
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).rotationEffect(.degrees(isOpen ? 90 : 0))
-                        Text("Event log").font(.system(size: 14, weight: .semibold)).fixedSize()
+                        Text(L10n.string("monitor.card.log")).font(.system(size: 14, weight: .semibold)).fixedSize()
                         if !isOpen {
-                            Text(feed.lines.last { $0.category != "summary" }?.message ?? "No events yet")
+                            Text(feed.lines.last { $0.category != "summary" }?.message ?? L10n.string("monitor.log.empty.events"))
                                 .font(.system(size: 12.5)).foregroundStyle(Tone.text(0.68)).lineLimit(1)
                         }
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Event log").accessibilityValue(isOpen ? "Open" : "Closed")
+                .accessibilityLabel(L10n.string("monitor.card.log")).accessibilityValue(isOpen ? L10n.string("common.open") : L10n.string("common.closed"))
                 Spacer(minLength: 0)
                 if isOpen {
-                    Segmented(items: Filter.allCases.map { ($0, $0.rawValue) }, selection: filter, tint: .plain) { filter = $0 }.fixedSize()
-                    RoundButton(symbol: "folder", label: "Show log files in Finder", diameter: 30, action: showFiles)
-                    RoundButton(symbol: "trash", label: "Delete saved log files (\(savedSize))", diameter: 30) { feed.deleteSaved() }
+                    Segmented(items: Filter.allCases.map { ($0, $0.title) }, selection: filter, tint: .plain) { filter = $0 }.fixedSize()
+                    RoundButton(symbol: "folder", label: L10n.string("monitor.reveal_logs.help"), diameter: 30, action: showFiles)
+                    RoundButton(symbol: "trash", label: L10n.string("monitor.delete_logs_size", savedSize), diameter: 30) { feed.deleteSaved() }
                 }
-                Text(isOpen ? "Save log files, \(savedSize)" : "Save log files").font(.system(size: 13)).fixedSize()
-                SettingToggle(label: "Save log files", isOn: Binding(get: { feed.savesFiles }, set: feed.setSavesFiles))
+                Text(isOpen ? L10n.string("monitor.save_logs_size", savedSize) : L10n.string("monitor.save_logs")).font(.system(size: 13)).fixedSize()
+                SettingToggle(label: L10n.string("monitor.save_logs"), isOn: Binding(get: { feed.savesFiles }, set: feed.setSavesFiles))
             }
             .frame(height: 32)
             if isOpen {
@@ -475,7 +490,7 @@ private struct EventLog: View {
         }
         var result = AttributedString()
         guard !lines.isEmpty else {
-            result = AttributedString(filter == .issues ? "No issues so far." : "No events yet.")
+            result = AttributedString(filter == .issues ? L10n.string("monitor.log.empty.issues") : L10n.string("monitor.log.empty.events"))
             result.foregroundColor = Tone.text(0.7)
             result.font = .system(size: 12)
             return result

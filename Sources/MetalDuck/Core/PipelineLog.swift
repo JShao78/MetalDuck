@@ -20,6 +20,8 @@ struct PipelineLiveStats: Sendable {
     var drawMaxMilliseconds: Double
     var load: PipelineLoad
     var verdict: String
+    /// Localized summary sentence for the in-app monitor UI, keeping `verdict` English for logs.
+    var localizedVerdict: String
 }
 
 struct PipelineLoad: Sendable {
@@ -766,7 +768,8 @@ final class PipelineLog: @unchecked Sendable {
             "load: process CPU \(Self.percent(snapshot.processCPU))  system CPU \(Self.percent(snapshot.systemCPU))  RSS \(String(format: "%.0f", snapshot.residentMB)) MB  draw avg \(Self.milliseconds(drawAvg)) max \(Self.milliseconds(snapshot.drawMillisecondsMax)) over \(snapshot.drawCount) draws"
                 + "  frame GPU avg \(Self.milliseconds(snapshot.gpuCount > 0 ? snapshot.gpuMillisecondsSum / Double(snapshot.gpuCount) : 0)) max \(Self.milliseconds(snapshot.gpuMillisecondsMax))"
         )
-        let verdictText = verdict(snapshot)
+        let verdictResult = verdict(snapshot)
+        let verdictText = verdictResult.log
         lines.append("verdict: \(verdictText)")
         write(lines.joined(separator: "\n"))
 
@@ -785,7 +788,8 @@ final class PipelineLog: @unchecked Sendable {
             drawAverageMilliseconds: drawAvg,
             drawMaxMilliseconds: snapshot.drawMillisecondsMax,
             load: PipelineLoad(processCPU: snapshot.processCPU, systemCPU: snapshot.systemCPU, residentMB: snapshot.residentMB),
-            verdict: verdictText
+            verdict: verdictText,
+            localizedVerdict: verdictResult.display
         )
         lock.sync {
             statsHistory.append(live)
@@ -803,39 +807,66 @@ final class PipelineLog: @unchecked Sendable {
         ))
     }
 
-    private func verdict(_ snapshot: Snapshot) -> String {
+    private func verdict(_ snapshot: Snapshot) -> (log: String, display: String) {
         if snapshot.captureCount == 0 && snapshot.presentPassthrough + snapshot.presentFlow == 0 {
             if snapshot.presentNoFrame > 0 || snapshot.drawCount > 0 {
-                return "NOT WORKING — the render loop is running, but ScreenCaptureKit delivered no frames."
+                return (
+                    "NOT WORKING — the render loop is running, but ScreenCaptureKit delivered no frames.",
+                    L10n.string("monitor.verdict.no_frames")
+                )
             }
-            return "IDLE — no capture and no output in this window."
+            return (
+                "IDLE — no capture and no output in this window.",
+                L10n.string("monitor.verdict.no_window")
+            )
         }
 
         let newFrames = snapshot.presentFlow + snapshot.presentPassthrough
         if snapshot.captureCount > 0 && newFrames == 0 && snapshot.presentRepeated == 0 {
-            return "NOT WORKING — frames are captured, but none of them were presented."
+            return (
+                "NOT WORKING — frames are captured, but none of them were presented.",
+                L10n.string("monitor.verdict.not_presented")
+            )
         }
 
         guard snapshot.generationLine.contains("frame generation ON") else {
             if snapshot.presentPassthrough == 0 && snapshot.presentRepeated > 0 {
-                return "DEGRADED — frame generation is off and the output is only repeating an old frame."
+                return (
+                    "DEGRADED — frame generation is off and the output is only repeating an old frame.",
+                    L10n.string("monitor.verdict.fg_off_repeating")
+                )
             }
-            return "WORKING — frame generation is off. Output is the captured frame, possibly upscaled."
+            return (
+                "WORKING — frame generation is off. Output is the captured frame, possibly upscaled.",
+                L10n.string("monitor.verdict.fg_off_ok")
+            )
         }
 
         if snapshot.presentFlow == 0 && snapshot.presentPassthrough > 0 {
-            return "PARTIAL — frame generation is on, but only captured frames were shown. No motion was ready in time to build frames between them."
+            return (
+                "PARTIAL — frame generation is on, but only captured frames were shown. No motion was ready in time to build frames between them.",
+                L10n.string("monitor.verdict.only_captured")
+            )
         }
 
         if snapshot.presentFlow == 0 && snapshot.presentRepeated > 0 {
-            return "WAITING — output is repeating the last frame. No new interpolation was built in this window."
+            return (
+                "WAITING — output is repeating the last frame. No new interpolation was built in this window.",
+                L10n.string("monitor.verdict.repeating")
+            )
         }
 
         if snapshot.flowStarted > 0 && snapshot.flowSkippedBusy >= snapshot.flowStarted {
-            return "WORKING, BUT SLOW — optical-flow frames are on screen, and Vision is dropping most new requests because the previous flow is still computing (lag \(snapshot.lastFlowLag) captures)."
+            return (
+                "WORKING, BUT SLOW — optical-flow frames are on screen, and Vision is dropping most new requests because the previous flow is still computing (lag \(snapshot.lastFlowLag) captures).",
+                L10n.string("monitor.verdict.vision_busy", snapshot.lastFlowLag)
+            )
         }
 
-        return "WORKING — optical-flow warping is producing frames (\(snapshot.presentFlow) built, \(snapshot.presentRepeated) repeated)."
+        return (
+            "WORKING — optical-flow warping is producing frames (\(snapshot.presentFlow) built, \(snapshot.presentRepeated) repeated).",
+            L10n.string("monitor.verdict.ok_v133", snapshot.presentFlow, snapshot.presentRepeated)
+        )
     }
 
     private func write(_ message: String, stamped: Bool = true) {

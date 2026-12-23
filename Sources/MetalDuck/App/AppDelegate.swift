@@ -108,9 +108,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func presentFatalInitializationError(_ error: Error) {
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = "MetalDuck failed to initialize"
+        alert.messageText = L10n.string("app.init_failed.title")
         alert.informativeText = error.localizedDescription
-        alert.addButton(withTitle: "Quit")
+        alert.addButton(withTitle: L10n.string("app.init_failed.quit"))
         alert.runModal()
         NSApplication.shared.terminate(nil)
     }

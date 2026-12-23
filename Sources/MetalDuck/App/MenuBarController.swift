@@ -59,7 +59,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(title)
 
         let state = NSMenuItem(
-            title: isRunning ? "Scaling is on" : "Not running",
+            title: isRunning ? L10n.string("menubar.running") : L10n.string("menubar.idle"),
             action: nil,
             keyEquivalent: ""
         )
@@ -68,27 +68,27 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
 
         if isRunning {
-            let stop = NSMenuItem(title: "Stop Scaling", action: #selector(handleStop), keyEquivalent: "")
+            let stop = NSMenuItem(title: L10n.string("menubar.stop"), action: #selector(handleStop), keyEquivalent: "")
             stop.target = self
             stop.image = symbol("stop.fill")
             menu.addItem(stop)
         } else {
-            let start = NSMenuItem(title: "Start Scaling", action: #selector(handleStart), keyEquivalent: "")
+            let start = NSMenuItem(title: L10n.string("menubar.start"), action: #selector(handleStart), keyEquivalent: "")
             start.target = self
             start.image = symbol("play.fill")
             menu.addItem(start)
         }
 
-        let shortcut = NSMenuItem(title: "Stop with \(hint)", action: nil, keyEquivalent: "")
+        let shortcut = NSMenuItem(title: L10n.string("menubar.stop_hint", hint), action: nil, keyEquivalent: "")
         shortcut.isEnabled = false
         menu.addItem(shortcut)
         menu.addItem(.separator())
 
-        let show = NSMenuItem(title: "Show Window", action: #selector(handleShowWindow), keyEquivalent: "")
+        let show = NSMenuItem(title: L10n.string("menubar.show_window"), action: #selector(handleShowWindow), keyEquivalent: "")
         show.target = self
         menu.addItem(show)
 
-        let quit = NSMenuItem(title: "Quit MetalDuck", action: #selector(handleQuit), keyEquivalent: "")
+        let quit = NSMenuItem(title: L10n.string("menubar.quit"), action: #selector(handleQuit), keyEquivalent: "")
         quit.target = self
         menu.addItem(quit)
     }
@@ -96,7 +96,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     private func applyIcon() {
         let name = isRunning ? "stop.circle.fill" : "play.rectangle"
         statusItem.button?.image = symbol(name, pointSize: 15)
-        statusItem.button?.toolTip = isRunning ? "MetalDuck — Stop with \(hint)" : "MetalDuck"
+        statusItem.button?.toolTip = isRunning ? L10n.string("menubar.tooltip.running", hint) : "MetalDuck"
     }
 
     private func symbol(_ name: String, pointSize: CGFloat = 13) -> NSImage? {

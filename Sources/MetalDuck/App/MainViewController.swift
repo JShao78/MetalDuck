@@ -119,7 +119,7 @@ final class MainViewController: NSViewController {
 
         controlPanel.setRunning(false)
         menuBar.setRunning(false)
-        controlPanel.setStatus("Ready")
+        controlPanel.setStatus(L10n.string("panel.status.ready"))
         overlayController.hide()
         updateWindowTitle()
         setupShortcutManager()
@@ -240,9 +240,9 @@ final class MainViewController: NSViewController {
         let capture = max(captureConfiguration.framesPerSecond, 1)
         if settings.frameGenerationEnabled {
             let multiplier = settings.frameGenerationMode.multiplier
-            return "Output: \(capture) × \(multiplier) = \(capture * multiplier) fps"
+            return L10n.string("panel.status.output_fg_on", capture, multiplier, capture * multiplier)
         }
-        return "Output: \(capture) fps, frame generation off"
+        return L10n.string("panel.status.output_fg_off", capture)
     }
 
 
@@ -253,7 +253,7 @@ final class MainViewController: NSViewController {
         DispatchQueue.main.async { [weak self] in
             self?.controlPanel.setRunning(false)
             self?.menuBar.setRunning(false)
-            self?.controlPanel.setStatus("Stopped")
+            self?.controlPanel.setStatus(L10n.string("panel.status.stopped"))
             self?.updateWindowTitle()
         }
     }
@@ -296,7 +296,7 @@ final class MainViewController: NSViewController {
             if autoRecoveryAttemptCount < 3 {
                 autoRecoveryAttemptCount += 1
                 lastAutoRecoveryTime = now
-                controlPanel.setStatus("Tracking new window (Fullscreen?)...", isError: false)
+                controlPanel.setStatus(L10n.string("panel.status.tracking_window"), isError: false)
                 
                 PipelineLog.shared.event("capture", "auto-recovery \(autoRecoveryAttemptCount)/3 after stalled frames")
                 Task {
@@ -309,11 +309,11 @@ final class MainViewController: NSViewController {
                     try? await self.renderer.start()
                 }
             } else {
-                controlPanel.setStatus("Capture stalled. Please refresh sources or capture Display.", isError: true)
-                overlayController.setCaptureError("Window lost. Check if window is visible.")
+                controlPanel.setStatus(L10n.string("panel.status.capture_stalled"), isError: true)
+                overlayController.setCaptureError(L10n.string("panel.status.window_lost"))
             }
         } else {
-            controlPanel.setStatus("Error: \(error.localizedDescription)", isError: true)
+            controlPanel.setStatus(L10n.string("panel.status.error_format", error.localizedDescription), isError: true)
             overlayController.setCaptureError(error.localizedDescription)
         }
     }
@@ -323,7 +323,7 @@ final class MainViewController: NSViewController {
         controlPanel.setStats(stats)
         overlayController.updateStats(stats)
         if stats.isRunning {
-            controlPanel.setStatus("Running")
+            controlPanel.setStatus(L10n.string("panel.status.running"))
             if stats.captureFPS > 5.0 {
                 autoRecoveryAttemptCount = 0
             }
@@ -339,7 +339,7 @@ final class MainViewController: NSViewController {
     }
 
     private func refreshCaptureSources() async {
-        controlPanel.setStatus("Scanning sources...")
+        controlPanel.setStatus(L10n.string("panel.status.scanning"))
 
         let catalog = await CaptureSourceCatalogProvider.load()
 
@@ -365,13 +365,13 @@ final class MainViewController: NSViewController {
 
         applyCaptureModeToPicker()
         applyCaptureTargetSelection()
-        controlPanel.setStatus("Sources updated")
+        controlPanel.setStatus(L10n.string("panel.status.sources_updated"))
     }
 
     private func applyCaptureModeToPicker() {
         switch selectedCaptureMode {
         case .automatic:
-            controlPanel.setCaptureSourceTitles(["Automatic (Window preferred)"], selectedIndex: 0)
+            controlPanel.setCaptureSourceTitles([L10n.string("panel.source.auto_preferred")], selectedIndex: 0)
 
         case .display:
             let titles = displayEntries.map(\.title)
@@ -416,7 +416,7 @@ final class MainViewController: NSViewController {
                 }
             } catch {
                 await MainActor.run {
-                    self.controlPanel.setStatus("Capture target failed", isError: true)
+                    self.controlPanel.setStatus(L10n.string("panel.status.capture_target_failed"), isError: true)
                 }
             }
         }
@@ -436,7 +436,7 @@ final class MainViewController: NSViewController {
                 do {
                     try await self.renderer.reconfigureCapture(configuration: self.captureConfiguration)
                 } catch {
-                    self.controlPanel.setStatus("Capture config failed", isError: true)
+                    self.controlPanel.setStatus(L10n.string("panel.status.capture_config_failed"), isError: true)
                 }
             }
             self?.captureReconfiguration = nil
@@ -457,7 +457,7 @@ final class MainViewController: NSViewController {
         let granted = CGPreflightScreenCaptureAccess()
         controlPanel.setScreenRecordingNeeded(!granted)
         if granted, screenRecordingMissing {
-            controlPanel.setStatus("Screen Recording is on. Ready.")
+            controlPanel.setStatus(L10n.string("panel.status.screen_recording_on"))
         }
         screenRecordingMissing = !granted
     }
@@ -568,10 +568,10 @@ final class MainViewController: NSViewController {
                 if !receivedStats {
                     // The overlay stays invisible until a frame arrives, so nothing is covered.
                     self.controlPanel.setStatus(
-                        "No picture from the selected window yet. If it is full screen on another desktop, switch to it, or pick the window again.",
+                        L10n.string("panel.status.no_picture"),
                         isError: true
                     )
-                    self.overlayController.setWaitingForFrames(message: "Waiting for frames...")
+                    self.overlayController.setWaitingForFrames(message: L10n.string("panel.status.waiting_frames"))
                 }
             }
         }
@@ -636,7 +636,7 @@ final class MainViewController: NSViewController {
 extension MainViewController: ControlPanelViewDelegate {
     func controlPanelDidPressStart(_ panel: ControlPanelView) {
         guard hasStopShortcut else {
-            panel.setStatus("Set a stop shortcut before starting.")
+            panel.setStatus(L10n.string("panel.status.set_stop_shortcut"))
             view.window?.makeKeyAndOrderFront(nil)
             NSApplication.shared.activate(ignoringOtherApps: true)
             let sheet = StopShortcutViewController(settingsStore: settingsStore)
@@ -654,17 +654,17 @@ extension MainViewController: ControlPanelViewDelegate {
         let panel = controlPanel
         guard ensureScreenCapturePermission() else {
             PipelineLog.shared.event("session", "start refused: Screen Recording permission denied")
-            panel.setStatus("Screen Recording permission denied.", isError: true)
+            panel.setStatus(L10n.string("panel.status.screen_recording_denied"), isError: true)
             panel.setScreenRecordingNeeded(true)
             screenRecordingMissing = true
-            overlayController.setCaptureError("Screen Recording permission denied")
+            overlayController.setCaptureError(L10n.string("panel.status.screen_recording_denied"))
             return
         }
 
-        panel.setStatus("Starting...")
+        panel.setStatus(L10n.string("panel.status.starting"))
         let target = selectedCaptureTarget()
         overlayController.show(on: outputDisplayID(for: target))
-        overlayController.setWaitingForFrames(message: "Starting capture...")
+        overlayController.setWaitingForFrames(message: L10n.string("panel.status.starting_capture"))
 
         Task { [weak self] in
             guard let self else { return }
@@ -674,8 +674,8 @@ extension MainViewController: ControlPanelViewDelegate {
                 await MainActor.run {
                     panel.setRunning(true)
                     self.menuBar.setRunning(true)
-                    panel.setStatus("Running (waiting for frames...)")
-                    self.overlayController.setWaitingForFrames(message: "Processing active")
+                    panel.setStatus(L10n.string("panel.status.running_waiting"))
+                    self.overlayController.setWaitingForFrames(message: L10n.string("panel.status.processing_active"))
                     self.scheduleCaptureHealthCheck()
                     self.goToSourceIfElsewhere()
                     self.updateWindowTitle()
@@ -686,8 +686,8 @@ extension MainViewController: ControlPanelViewDelegate {
                 await MainActor.run {
                     panel.setRunning(false)
                     self.menuBar.setRunning(false)
-                    panel.setStatus("Start failed", isError: true)
-                    self.overlayController.setCaptureError("Start failed: \(error.localizedDescription)")
+                    panel.setStatus(L10n.string("panel.status.start_failed"), isError: true)
+                    self.overlayController.setCaptureError(L10n.string("panel.status.start_failed_detail", error.localizedDescription))
                     self.overlayController.hide()
                 }
             }
@@ -710,7 +710,7 @@ extension MainViewController: ControlPanelViewDelegate {
         // First, before anything that can take time: the capture may need seconds to end when
         // macOS is busy, and the last frame stayed over the whole screen until then.
         overlayController.hide()
-        panel.setStatus("Stopping...")
+        panel.setStatus(L10n.string("panel.status.stopping"))
 
         Task { [weak self] in
             await self?.renderer.stop()
@@ -771,14 +771,14 @@ extension MainViewController: ControlPanelViewDelegate {
         updateRenderSettings { settings in
             settings.upscalingAlgorithm = algorithm
         }
-        panel.setStatus("Upscaling: \(algorithm.rawValue)")
+        panel.setStatus(L10n.string("panel.status.upscaling", algorithm.displayTitle))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeOutputScale scale: Float) {
         updateRenderSettings { settings in
             settings.outputScale = scale
         }
-        panel.setStatus(String(format: "Scale factor: %.2fx", scale))
+        panel.setStatus(L10n.string("panel.status.scale_factor", scale))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeShortcut shortcut: ShortcutSettings) {
@@ -791,28 +791,28 @@ extension MainViewController: ControlPanelViewDelegate {
         updateRenderSettings { settings in
             settings.matchOutputResolution = enabled
         }
-        panel.setStatus(enabled ? "Match output resolution: On" : "Match output resolution: Off")
+        panel.setStatus(enabled ? L10n.string("panel.status.match_output_on") : L10n.string("panel.status.match_output_off"))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeSamplingMode mode: SamplingMode) {
         updateRenderSettings { settings in
             settings.samplingMode = mode
         }
-        panel.setStatus("Sampling: \(mode.rawValue)")
+        panel.setStatus(L10n.string("panel.status.sampling", mode.displayTitle))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeSharpness value: Float) {
         updateRenderSettings { settings in
             settings.sharpness = value
         }
-        panel.setStatus(String(format: "Sharpness: %.2f", value))
+        panel.setStatus(L10n.string("panel.status.sharpness", value))
     }
 
     func controlPanel(_ panel: ControlPanelView, didToggleDynamicResolution enabled: Bool) {
         updateRenderSettings { settings in
             settings.dynamicResolutionEnabled = enabled
         }
-        panel.setStatus(enabled ? "Dynamic Resolution: On" : "Dynamic Resolution: Off")
+        panel.setStatus(enabled ? L10n.string("panel.status.dynamic_res_on") : L10n.string("panel.status.dynamic_res_off"))
     }
 
     // The panel already keeps minimum ≤ maximum on its own sliders, so a drag
@@ -848,7 +848,7 @@ extension MainViewController: ControlPanelViewDelegate {
         UserDefaults.standard.set(visible, forKey: Self.showHUDKey)
         overlayController.setHUDVisible(visible, animated: true)
         PipelineLog.shared.event("ui", "stats overlay \(visible ? "shown" : "hidden")")
-        panel.setStatus(visible ? "Stats overlay: On" : "Stats overlay: Off")
+        panel.setStatus(visible ? L10n.string("panel.status.hud_on") : L10n.string("panel.status.hud_off"))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeFrameGenerationMode mode: FrameGenerationMode) {
@@ -865,7 +865,7 @@ extension MainViewController: ControlPanelViewDelegate {
         updateRenderSettings { settings in
             settings.artifactGuard = value
         }
-        panel.setStatus("Artifact guard: \(value.rawValue)")
+        panel.setStatus(L10n.string("panel.status.artifact_guard", value.displayTitle))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeFrameGenerationEngine engine: FrameGenerationEngineKind) {
@@ -875,7 +875,7 @@ extension MainViewController: ControlPanelViewDelegate {
         if engine == .lossless {
             prepareLosslessEngine()
         } else {
-            panel.setStatus("Engine: MetalDuck")
+            panel.setStatus(L10n.string("panel.status.engine", engine.displayTitle))
         }
     }
 
@@ -883,31 +883,32 @@ extension MainViewController: ControlPanelViewDelegate {
         updateRenderSettings { settings in
             settings.losslessPerformance = performance
         }
-        panel.setStatus("LSFG mode: \(performance ? "Performance" : "Quality")")
+        let mode = performance ? L10n.string("group.fg.lsfg_mode.performance") : L10n.string("group.fg.lsfg_mode.quality")
+        panel.setStatus(L10n.string("panel.status.lsfg_mode", mode))
     }
 
     func controlPanel(_ panel: ControlPanelView, didChangeLosslessFlowScale value: Float) {
         updateRenderSettings { settings in
             settings.losslessFlowScale = value
         }
-        panel.setStatus(String(format: "Flow scale: %.0f%%", value * 100))
+        panel.setStatus(L10n.string("panel.status.flow_scale", value * 100))
     }
 
     /// Builds Lossless FG from Lossless.dll. Until it is ready, or if it fails, frames come from
     /// MetalDuck's engine; the choice stays, so the Lossless rows stay open to fix the cause.
     private func prepareLosslessEngine() {
         guard LosslessScalingLibrary.installedSize != nil else {
-            controlPanel.setStatus("Lossless FG needs Lossless.dll. Download it with Open Steam or choose a copy with Import…. MetalDuck's engine runs until then.", isError: true)
+            controlPanel.setStatus(L10n.string("panel.status.lossless_missing"), isError: true)
             return
         }
-        controlPanel.setStatus("Building Lossless FG from Lossless.dll…")
+        controlPanel.setStatus(L10n.string("panel.status.lossless_building"))
         renderer.prepareLosslessEngine { [weak self] result in
             guard let self, self.settingsStore.frameGenerationEngine == .lossless else { return }
             switch result {
             case .success:
-                self.controlPanel.setStatus("Engine: Lossless FG")
+                self.controlPanel.setStatus(L10n.string("panel.status.engine", FrameGenerationEngineKind.lossless.displayTitle))
             case .failure(let error):
-                self.controlPanel.setStatus("Lossless FG could not start: \(error.localizedDescription) MetalDuck's engine runs meanwhile.", isError: true)
+                self.controlPanel.setStatus(L10n.string("panel.status.lossless_failed", error.localizedDescription), isError: true)
             }
         }
     }

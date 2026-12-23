@@ -37,7 +37,7 @@ private struct TopBar: View {
     private var inlineCount: Int {
         var used = 0
         for (index, profile) in model.profiles.enumerated() {
-            used += min(profile.name.count, 20) + 3
+            used += min(profile.displayName.count, 20) + 3
             if used > 62 { return index }
         }
         return model.profiles.count
@@ -49,7 +49,7 @@ private struct TopBar: View {
         ZStack {
             HStack(spacing: 10) {
                 Segmented(
-                    items: shown.map { (Optional($0.id), Self.short($0.name)) },
+                    items: shown.map { (Optional($0.id), Self.short($0.displayName)) },
                     selection: model.activeProfileID,
                     tint: .plain,
                     menu: { id in AnyView(profileMenu(id)) },
@@ -58,23 +58,23 @@ private struct TopBar: View {
                 .fixedSize()
                 if !rest.isEmpty {
                     GlassMenu(
-                        label: "More profiles",
-                        titles: rest.map { Self.short($0.name) },
+                        label: L10n.string("topbar.more_profiles"),
+                        titles: rest.map { Self.short($0.displayName) },
                         selection: rest.firstIndex { $0.id == model.activeProfileID },
-                        placeholder: "More",
+                        placeholder: L10n.string("topbar.more"),
                         select: { choose(rest[$0].id) }
                     )
                     .contextMenu { profileMenu(model.activeProfileID) }
                 }
-                RoundButton(symbol: "plus", label: "Save these settings as a new profile", diameter: 31) {
+                RoundButton(symbol: "plus", label: L10n.string("sidebar.add_profile.help"), diameter: 31) {
                     model.send { $0.controlPanelDidRequestAddProfile($1) }
                 }
             }
             HStack(spacing: 10) {
                 Spacer()
-                page(LiveIcon.pulse, "Monitor", .monitor)
-                page("book", "Guide", .guide)
-                page("gearshape", "Settings", .settings)
+                page(LiveIcon.pulse, L10n.string("sidebar.monitor"), .monitor)
+                page("book", L10n.string("sidebar.guide"), .guide)
+                page("gearshape", L10n.string("sidebar.settings"), .settings)
             }
         }
         .padding(.horizontal, 18).frame(height: 62)
@@ -90,9 +90,9 @@ private struct TopBar: View {
 
     @ViewBuilder private func profileMenu(_ id: UUID?) -> some View {
         if let id, let profile = model.profiles.first(where: { $0.id == id }) {
-            Button("Duplicate") { model.send { $0.controlPanel($1, didRequestDuplicateProfile: id) } }
-            Button("Rename…") { model.send { $0.controlPanel($1, didRequestRenameProfile: id) } }.disabled(profile.isBuiltIn)
-            Button("Delete…", role: .destructive) { model.send { $0.controlPanel($1, didRequestDeleteProfile: id) } }.disabled(profile.isBuiltIn)
+            Button(L10n.string("sidebar.menu.duplicate")) { model.send { $0.controlPanel($1, didRequestDuplicateProfile: id) } }
+            Button(L10n.string("sidebar.menu.rename")) { model.send { $0.controlPanel($1, didRequestRenameProfile: id) } }.disabled(profile.isBuiltIn)
+            Button(L10n.string("sidebar.menu.delete"), role: .destructive) { model.send { $0.controlPanel($1, didRequestDeleteProfile: id) } }.disabled(profile.isBuiltIn)
         }
     }
 
@@ -118,26 +118,26 @@ private struct HeroPanel: View {
                         .foregroundStyle(model.needsScreenRecording || model.statusIsError ? Tone.warning : Tone.text(0.72))
                         .fixedSize(horizontal: false, vertical: true).help(notice)
                 } else if !model.isRunning {
-                    Text("\(model.sourceTitle), \(model.upscaler.rawValue) at \(String(format: "%.2f×", model.scaleFactor))")
+                    Text(L10n.string("hero.summary", model.sourceTitle, model.upscaler.displayTitle, model.scaleFactor))
                         .font(.system(size: 13)).foregroundStyle(Tone.text(0.7)).lineLimit(1).truncationMode(.middle)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if model.needsScreenRecording {
                 HStack(spacing: 8) {
-                    PillButton(title: "Open Settings…") {
+                    PillButton(title: L10n.string("panel.screen_recording.open_settings")) {
                         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
                             NSWorkspace.shared.open(url)
                         }
                     }
-                    PillButton(title: "Relaunch", symbol: "arrow.clockwise") { AppDelegate.relaunch() }
+                    PillButton(title: L10n.string("panel.screen_recording.relaunch"), symbol: "arrow.clockwise") { AppDelegate.relaunch() }
                 }
             } else {
                 HStack(spacing: 10) {
-                    Text("Stats on screen").font(.system(size: 13)).foregroundStyle(Tone.text(0.9)).fixedSize()
-                    SettingToggle(label: "Stats on screen", isOn: model.binding(\.showsStats) { $0.controlPanel($1, didToggleHUD: $2) })
+                    Text(L10n.string("hero.stats_on_screen")).font(.system(size: 13)).foregroundStyle(Tone.text(0.9)).fixedSize()
+                    SettingToggle(label: L10n.string("hero.stats_on_screen"), isOn: model.binding(\.showsStats) { $0.controlPanel($1, didToggleHUD: $2) })
                 }
-                .help("Show frame rates in the corner of the scaled picture")
+                .help(L10n.string("hero.stats_on_screen.help"))
             }
             startButton
         }
@@ -151,19 +151,19 @@ private struct HeroPanel: View {
                 Image(systemName: "arrow.right").font(.system(size: 17, weight: .semibold)).opacity(0.55)
                 Text("\(model.outputRate)").foregroundStyle(Tone.built).contentTransition(.numericText())
             }
-            Text("frames a second").font(.system(size: 15, weight: .medium)).opacity(0.85)
+            Text(L10n.string("hero.frames_per_second")).font(.system(size: 15, weight: .medium)).opacity(0.85)
         }
         .font(.system(size: 34, weight: .semibold)).monospacedDigit().fixedSize()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(Int(model.captureRate)) captured, \(model.outputRate) shown frames a second")
+        .accessibilityLabel(L10n.string("hero.planned_a11y", Int(model.captureRate), model.outputRate))
     }
 
     private var liveNumbers: some View {
         HStack(spacing: 34) {
-            LiveNumber(label: "Captured", value: rate(\.captureFPS), unit: "fps", color: Tone.capture)
-            LiveNumber(label: "On screen", value: rate(\.presentFPS), unit: "fps", color: model.multiplier > 1 ? Tone.built : .primary)
-            LiveNumber(label: "Generated", value: rate(\.generatedFPS), unit: "fps")
-            LiveNumber(label: "Resolution", value: resolution)
+            LiveNumber(label: L10n.string("hero.live.captured"), value: rate(\.captureFPS), unit: "fps", color: Tone.capture)
+            LiveNumber(label: L10n.string("hero.live.on_screen"), value: rate(\.presentFPS), unit: "fps", color: model.multiplier > 1 ? Tone.built : .primary)
+            LiveNumber(label: L10n.string("panel.metric.generated"), value: rate(\.generatedFPS), unit: "fps")
+            LiveNumber(label: L10n.string("panel.metric.resolution"), value: resolution)
         }
     }
 
@@ -182,14 +182,14 @@ private struct HeroPanel: View {
         } label: {
             HStack(spacing: 9) {
                 LiveIcon(symbol: model.isRunning ? "stop.fill" : "play.fill", hover: false, clicks: 0)
-                Text(model.isRunning ? "Stop" : "Start").font(.system(size: 17, weight: .semibold)).contentTransition(.numericText())
+                Text(model.isRunning ? L10n.string("common.stop") : L10n.string("common.start")).font(.system(size: 17, weight: .semibold)).contentTransition(.numericText())
             }
             .foregroundStyle(.white)
             .frame(width: 148, height: 54).contentShape(Capsule())
         }
         .buttonStyle(SpringyButtonStyle())
         .liquid(Capsule(), tint: (model.isRunning ? Tone.stopFill : Tone.accentFill).opacity(0.9))
-        .help(model.isRunning ? "Stop scaling (Space)" : "Start scaling (Space)")
+        .help(model.isRunning ? L10n.string("hero.stop.help") : L10n.string("hero.start.help"))
     }
 }
 
@@ -223,7 +223,7 @@ struct PageHeader<Trailing: View>: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            PillButton(title: "Back", symbol: "chevron.left") { model.show(.controls) }.keyboardShortcut(.cancelAction)
+            PillButton(title: L10n.string("common.back"), symbol: "chevron.left") { model.show(.controls) }.keyboardShortcut(.cancelAction)
             Text(title).font(.system(size: 19, weight: .semibold))
             Text(line).font(.system(size: 13)).foregroundStyle(tone).lineLimit(1).help(line)
             Spacer(minLength: 0)

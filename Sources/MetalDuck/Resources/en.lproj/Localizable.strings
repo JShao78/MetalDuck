@@ -1,0 +1,360 @@
+/* Main menu */
+"menu.app.about" = "About MetalDuck";
+"menu.app.hide" = "Hide MetalDuck";
+"menu.app.hide_others" = "Hide Others";
+"menu.app.show_all" = "Show All";
+"menu.app.quit" = "Quit MetalDuck";
+"menu.edit" = "Edit";
+"menu.edit.undo" = "Undo";
+"menu.edit.redo" = "Redo";
+"menu.edit.cut" = "Cut";
+"menu.edit.copy" = "Copy";
+"menu.edit.paste" = "Paste";
+"menu.edit.select_all" = "Select All";
+"menu.window" = "Window";
+"menu.window.minimize" = "Minimize";
+"menu.window.close" = "Close";
+
+/* App / fatal error */
+"app.init_failed.title" = "MetalDuck failed to initialize";
+"app.init_failed.quit" = "Quit";
+
+/* Menu bar */
+"menubar.running" = "Scaling is on";
+"menubar.idle" = "Not running";
+"menubar.stop" = "Stop Scaling";
+"menubar.start" = "Start Scaling";
+"menubar.stop_hint" = "Stop with %@";
+"menubar.show_window" = "Show Window";
+"menubar.quit" = "Quit MetalDuck";
+"menubar.tooltip.running" = "MetalDuck — Stop with %@";
+
+/* Status pill */
+
+/* Enums */
+"upscaler.native_linear" = "Native Linear";
+"upscaler.metalfx_spatial" = "MetalFX Spatial";
+"upscaler.metalfx_temporal" = "MetalFX Temporal";
+"sampling.nearest" = "Nearest";
+"sampling.linear" = "Linear";
+"artifact_guard.off" = "Off";
+"artifact_guard.balanced" = "Balanced";
+"artifact_guard.strong" = "Strong";
+"engine.metalduck" = "MetalDuck";
+"engine.lossless" = "Lossless FG";
+"capture_mode.short.automatic" = "Auto";
+"capture_mode.short.display" = "Display";
+"capture_mode.short.window" = "Window";
+
+/* Profiles */
+"profile.games" = "Games";
+"profile.anime" = "Anime";
+"profile.video" = "Video";
+"profile.default" = "Default";
+"profile.copy_format" = "%@ Copy";
+"profile.custom_default_name" = "Custom Profile";
+"profile.name_placeholder" = "Profile name";
+
+/* Profile sheets */
+"profile.add.title" = "New Profile";
+"profile.add.message" = "Saves the current capture, scaling, and frame generation settings under a new name.";
+"profile.add.create" = "Create";
+"profile.rename.title" = "Rename Profile";
+"profile.rename.message" = "Choose a new name for this profile.";
+"profile.rename.save" = "Save";
+"profile.delete.title" = "Delete “%@”?";
+"profile.delete.message" = "This profile and its settings will be removed. This can’t be undone.";
+"profile.delete.confirm" = "Delete";
+
+/* Common buttons */
+"common.cancel" = "Cancel";
+"common.start" = "Start";
+"common.stop" = "Stop";
+"common.off" = "Off";
+"common.copied" = "Copied";
+"common.import" = "Import";
+"common.import_ellipsis" = "Import…";
+
+/* Shortcuts */
+"shortcut.none" = "None";
+"shortcut.space" = "Space";
+"shortcut.key_format" = "Key%d";
+"shortcut.record" = "Record Shortcut";
+"shortcut.recording" = "Press a shortcut…";
+
+/* Control panel sidebar */
+"sidebar.add_profile.help" = "New profile from current settings";
+"sidebar.guide" = "Guide";
+"sidebar.monitor" = "Monitor";
+"sidebar.settings" = "Settings";
+"sidebar.menu.duplicate" = "Duplicate";
+"sidebar.menu.rename" = "Rename…";
+"sidebar.menu.delete" = "Delete…";
+
+/* Control panel header & session */
+"panel.status.ready" = "Ready";
+"panel.status.running" = "Running";
+"panel.status.stopped" = "Stopped";
+"panel.status.starting" = "Starting…";
+"panel.status.stopping" = "Stopping…";
+"panel.status.running_waiting" = "Running (waiting for frames…)";
+"panel.status.scanning" = "Scanning sources…";
+"panel.status.sources_updated" = "Sources updated";
+"panel.status.capture_target_failed" = "Capture target failed";
+"panel.status.capture_config_failed" = "Capture config failed";
+"panel.status.screen_recording_on" = "Screen Recording is on. Ready.";
+"panel.status.screen_recording_denied" = "Screen Recording permission denied.";
+"panel.status.set_stop_shortcut" = "Set a stop shortcut before starting.";
+"panel.status.no_picture" = "No picture from the selected window yet. If it is full screen on another desktop, switch to it, or pick the window again.";
+"panel.status.start_failed" = "Start failed";
+"panel.status.start_failed_detail" = "Start failed: %@";
+"panel.status.tracking_window" = "Tracking new window (Fullscreen?)…";
+"panel.status.capture_stalled" = "Capture stalled. Please refresh sources or capture Display.";
+"panel.status.window_lost" = "Window lost. Check if window is visible.";
+"panel.status.error_format" = "Error: %@";
+"panel.status.output_fg_on" = "Output: %d × %d = %d fps";
+"panel.status.output_fg_off" = "Output: %d fps, frame generation off";
+"panel.status.upscaling" = "Upscaling: %@";
+"panel.status.scale_factor" = "Scale factor: %.2f×";
+"panel.status.match_output_on" = "Match output resolution: On";
+"panel.status.match_output_off" = "Match output resolution: Off";
+"panel.status.sampling" = "Sampling: %@";
+"panel.status.sharpness" = "Sharpness: %.2f";
+"panel.status.dynamic_res_on" = "Dynamic Resolution: On";
+"panel.status.dynamic_res_off" = "Dynamic Resolution: Off";
+"panel.status.hud_on" = "Stats overlay: On";
+"panel.status.hud_off" = "Stats overlay: Off";
+"panel.status.artifact_guard" = "Artifact guard: %@";
+"panel.status.engine" = "Engine: %@";
+"panel.status.lsfg_mode" = "LSFG mode: %@";
+"panel.status.flow_scale" = "Flow scale: %.0f%%";
+"panel.status.lossless_missing" = "Lossless FG needs Lossless.dll: Steam Console downloads it, Import… picks a copy. MetalDuck’s engine runs until then.";
+"panel.status.lossless_building" = "Building Lossless FG from Lossless.dll…";
+"panel.status.lossless_failed" = "Lossless FG could not start: %@ MetalDuck’s engine runs meanwhile.";
+"panel.status.waiting_frames" = "Waiting for frames…";
+"panel.status.starting_capture" = "Starting capture…";
+"panel.status.processing_active" = "Processing active";
+"panel.metric.generated" = "Generated";
+"panel.metric.resolution" = "Resolution";
+"panel.metric.fg_off" = "Frame generation off";
+"panel.screen_recording.message" = "MetalDuck needs Screen Recording. Turned it on already? Relaunch to use it.";
+"panel.screen_recording.open_settings" = "Open Settings…";
+"panel.screen_recording.relaunch" = "Relaunch";
+"panel.source.auto_preferred" = "Automatic (Window preferred)";
+"panel.source.none" = "No source found";
+"panel.source.refresh.help" = "Refresh windows and displays";
+"panel.source.label_auto" = "Source";
+
+/* Info button */
+
+/* Capture group */
+"group.capture.mode.help" = "Capture a window, a whole display, or let MetalDuck pick.";
+"group.capture.cursor" = "Show cursor";
+"group.capture.rate" = "Capture rate";
+"group.capture.queue" = "Queue depth";
+"group.capture.queue.help" = "Buffered frames. Higher is steadier, lower has less latency.";
+
+/* Frame Generation group */
+"group.fg" = "Frame Generation";
+"group.fg.engine" = "Engine";
+"group.fg.lsfg_mode.help" = "Performance uses half of LSFG’s feature channels: faster, a little softer.";
+"group.fg.lsfg_mode.quality" = "Quality";
+"group.fg.lsfg_mode.performance" = "Performance";
+"group.fg.flow_scale" = "Flow scale";
+"group.fg.flow_scale.help" = "Resolution of the motion search relative to the capture. Lower is faster; 100% follows motion most closely.";
+"group.fg.multiplier.help" = "2×, 3× and 4× mean that many presented frames per captured frame.";
+"group.fg.artifact_guard" = "Artifact guard";
+
+/* Lossless controls */
+"lossless.import.help" = "Import a Lossless.dll stored somewhere other than Steam’s download folder.";
+"lossless.status.imported" = "Imported · %@";
+"lossless.status.not_found" = "Not found";
+"lossless.alert.no_steam.title" = "Steam is not installed";
+"lossless.alert.no_steam.message" = "Install Steam, sign in, then try again. The command %@ is on the clipboard.";
+"lossless.panel.message" = "Choose Lossless.dll from your Lossless Scaling download.";
+"lossless.alert.import_failed.title" = "Could not import Lossless.dll";
+"lossless.error.unreadable" = "The file could not be read.";
+"lossless.error.wrong_file" = "%@ is not the frame generation library. Choose Lossless.dll from the same folder.";
+"lossless.error.not_dll" = "This is not a Windows DLL. Choose the Lossless.dll that Steam downloaded.";
+"lossless.error.no_shader" = "Lossless.dll has no shader %d. This Lossless Scaling version is not supported yet.";
+"lossless.error.translate_failed" = "Could not translate shader %d to Metal: %@";
+"lossless.error.no_kernel" = "Shader %d has no kernel %@.";
+"lossless.error.compile_failed" = "Could not compile shader %d for Metal: %@";
+"lossless.error.threadgroup" = "Shader %d needs %dx%d threads per group; this GPU allows %d.";
+
+/* Scaling group */
+"group.scaling" = "Scaling";
+"group.scaling.upscaler" = "Upscaler";
+"group.scaling.upscaler.help" = "MetalFX Spatial is sharper; Native Linear is cheaper.";
+"group.scaling.fit" = "Fit to output";
+"group.scaling.fit.help" = "Scale the source to fill the output window, then apply the factor.";
+"group.scaling.factor" = "Scale factor";
+"group.scaling.sampling" = "Sampling";
+"group.scaling.sampling.help" = "Filter used for native resampling.";
+"group.scaling.sharpness" = "Sharpness";
+"group.scaling.sharpness.help" = "Post-process sharpening strength.";
+
+/* Dynamic resolution group */
+"group.dynres" = "Dynamic Resolution";
+"group.dynres.min" = "Minimum";
+"group.dynres.max" = "Maximum";
+
+/* Settings sheet */
+"settings.title" = "Settings";
+"settings.message" = "Control MetalDuck without switching apps.";
+
+/* Stop shortcut sheet */
+"stop_shortcut.title" = "Set a stop shortcut";
+"stop_shortcut.message" = "The scaled picture can cover this window. Choose a shortcut now, so you can turn scaling off from any app.";
+"stop_shortcut.hint" = "%@ always stops scaling too. The MetalDuck icon in the menu bar does as well.";
+
+/* Guide sheet */
+"guide.title" = "Guide";
+"guide.subtitle" = "Each stage only sees what the one before it produced.";
+"guide.github.help" = "Open the MetalDuck repository";
+"guide.topic.capture.title" = "Capture";
+"guide.topic.capture.affects" = "Decides the frames everything else works from.";
+"guide.topic.fg.title" = "Frame generation";
+"guide.topic.fg.affects" = "Multiplies the capture rate. It does not have its own fps.";
+"guide.topic.fg.body" = "Off shows each captured frame as it arrived. 2×, 3× and 4× draw that many frames for every one captured, inventing the ones in between by following the motion between two real captures. That needs the next capture first, so the picture trails the source by roughly one capture plus a few milliseconds. The output rate is always capture × multiplier, so 30 fps at 2× is 60 fps.";
+"guide.topic.scaling.title" = "Scaling";
+"guide.topic.scaling.affects" = "Changes how large and how sharp the picture is drawn.";
+"guide.topic.scaling.body" = "Fit to output sizes the picture to the output window first. Scale factor then multiplies that size. MetalFX Spatial rebuilds detail; Linear only resamples and costs less. Sharpness runs after the resize.";
+"guide.topic.dynres.title" = "Dynamic resolution";
+"guide.topic.dynres.affects" = "Gives back size when the output cannot keep up.";
+"guide.topic.dynres.body" = "When drawing falls behind the output rate, the render scale slides down between Minimum and Maximum, then climbs back. The picture gets slightly smaller instead of stuttering.";
+"guide.topic.session.title" = "Start and stop";
+"guide.topic.session.affects" = "Runs the chain, and lets you leave it from anywhere.";
+
+/* Monitor page */
+"monitor.title" = "Monitor";
+"monitor.card.cpu" = "CPU";
+"monitor.card.log" = "Event log";
+"monitor.meter.memory" = "Memory";
+"monitor.meter.draw" = "GPU draw";
+"monitor.save_logs" = "Save log files";
+"monitor.reveal_logs.help" = "Show log files in Finder";
+"monitor.verdict.no_frames" = "The render loop is running, but ScreenCaptureKit delivered no frames.";
+"monitor.verdict.no_window" = "No capture and no output in this window.";
+"monitor.verdict.not_presented" = "Frames are captured, but none of them were presented.";
+"monitor.verdict.fg_off_repeating" = "Frame generation is off and the output is only repeating an old frame.";
+"monitor.verdict.fg_off_ok" = "Frame generation is off. Output is the captured frame, possibly upscaled.";
+"monitor.verdict.repeating" = "Output is repeating the last frame. No new interpolation was built in this window.";
+"monitor.verdict.vision_busy" = "Optical-flow frames are on screen, and Vision is dropping most new requests because the previous flow is still computing (lag %d captures).";
+"monitor.log.filter.events" = "Events";
+"monitor.log.filter.all" = "All";
+"monitor.log.filter.issues" = "Issues";
+"monitor.log.empty.issues" = "No issues so far.";
+"monitor.log.empty.events" = "No events yet.";
+
+/* Output HUD overlay */
+"hud.source" = "Source";
+"hud.capture" = "Capture";
+"hud.generated" = "Generated";
+"hud.output" = "Output";
+"hud.resolution" = "Resolution";
+"hud.fg_off" = "FG OFF";
+"hud.fg_active" = "FG ACTIVE";
+"hud.fg_idle" = "FG IDLE";
+"hud.inactive" = "Processing inactive";
+"hud.active" = "Processing active";
+"hud.scale_format" = "Scale %.2f×";
+"hud.throttling" = "%@ · Source app is throttling. Keep it visible or use Display mode.";
+"hud.smaller_output" = "%@ · Output window is smaller than the source, so nothing is upscaled.";
+"hud.paused" = "%@ · Source is paused or hidden.";
+"hud.raise_target" = "%@ · Raise the target FPS or keep the source visible.";
+
+/* Capture source catalog & errors */
+"source.display_format" = "Display %d • ID %u • %dx%d";
+"source.unknown_app" = "Unknown App";
+"source.untitled_window" = "Untitled Window";
+"source.fullscreen_suffix" = " (full screen)";
+"capture.error.stalled" = "Source stopped delivering frames. The window may have changed (e.g. fullscreen). Try refreshing sources or switching to Display capture.";
+
+/* v1.3.3 SwiftUI panel */
+"common.back" = "Back";
+"common.ok" = "OK";
+"common.open" = "Open";
+"common.closed" = "Closed";
+"topbar.more_profiles" = "More profiles";
+"topbar.more" = "More";
+"panel.source.front_window" = "Front window";
+"hero.summary" = "%@, %@ at %.2f×";
+"hero.stats_on_screen" = "Stats on screen";
+"hero.stats_on_screen.help" = "Show frame rates in the corner of the scaled picture";
+"hero.frames_per_second" = "frames a second";
+"hero.planned_a11y" = "%d captured, %d shown frames a second";
+"hero.live.captured" = "Captured";
+"hero.live.on_screen" = "On screen";
+"hero.start.help" = "Start scaling (Space)";
+"hero.stop.help" = "Stop scaling (Space)";
+"controls.no_displays" = "No displays found";
+"controls.no_windows" = "No windows found";
+"controls.capture_rate.help" = "The most frames kept a second. Match the source.";
+"controls.fg_off_note" = "Shows the source as it is";
+"controls.fg_output_note" = "%d × %d = %d frames a second";
+"controls.artifact_guard.help" = "Keeps large and fast things whole in the frames in between. Strong also stays closer to the real frames in the hardest scenes: cleaner, a little less smooth there. Off uses optical flow alone.";
+"controls.engine.help" = "MetalDuck’s own engine, or Lossless Scaling’s shaders from your own Lossless.dll.";
+"controls.dynres.subtitle" = "Lowers the scale when frames run late";
+"lossless.open_steam" = "Open Steam";
+"lossless.open_steam.help" = "Opens the Steam console and copies the download command. MetalDuck imports the file when you come back.";
+"lossless.copy_command" = "Copy command";
+"lossless.copy_command.help" = "Paste this in the Steam console: %@";
+"guide.step.window" = "Your window";
+"guide.step.motion" = "Follow the motion";
+"guide.step.build" = "Build frames";
+"guide.step.scale" = "Scale up";
+"guide.step.screen" = "Your screen";
+"guide.topic.capture.body_v133" = "Auto, Window and Display pick what is captured. Capture rate is how many of its frames MetalDuck takes each second. A deeper queue holds a few back, so a hitch in the source does not drop the picture, at the cost of a little delay.";
+"guide.topic.session.body_v133" = "The first Start asks you to choose a stop shortcut. After that, Start begins scaling. The menu-bar icon stops it whether or not generation is running, and ⌃⌥⌘⎋ always stops it. Stats on screen draws captured, generated and shown fps on the picture.";
+"settings.shortcut.heading" = "Start and stop from any app";
+"settings.shortcut.subheading" = "Works while you watch or play in full screen.";
+"settings.shortcut.none" = "No shortcut yet";
+"settings.shortcut.record_new" = "Record new";
+"settings.shortcut.note" = "Use a key with ⌘, ⌥, ⌃ or ⇧, or a function key. Delete clears it, Esc cancels.";
+"settings.emergency.heading" = "Emergency stop";
+"settings.emergency.subheading" = "Always stops scaling, from anywhere.";
+"settings.emergency.note" = "It cannot be changed or turned off.";
+"monitor.chart.title" = "Frames on screen, last minute";
+"monitor.chart.goal" = "Goal: %d";
+"monitor.chart.waiting_first" = "Waiting for the first numbers";
+"monitor.chart.press_start" = "Press Start to see live numbers";
+"monitor.chart.a11y" = "%d frames a second on screen, %d captured, goal %d";
+"monitor.chart.no_data" = "No live numbers";
+"monitor.moment.title" = "How each moment is made";
+"monitor.moment.built" = "built by motion";
+"monitor.moment.captured" = "captured";
+"monitor.moment.on_screen" = "on screen";
+"monitor.moment.repeated" = "repeated";
+"monitor.moment.only_real" = "Only real frames are shown.";
+"monitor.moment.repeats" = "Repeats %d times a second.";
+"monitor.moment.all_built" = "Every frame falls between two captures, so all are built.";
+"monitor.tile.real" = "Real";
+"monitor.tile.built" = "Built";
+"monitor.gauge.motion" = "Motion search";
+"monitor.gauge.motion_note" = "%.0f ms between captures";
+"monitor.gauge.draw_note" = "%.1f ms a frame";
+"monitor.gauge.draw_slowest" = ", slowest %.1f";
+"monitor.gauge.whole_mac" = "Whole Mac";
+"monitor.gauge.memory_note" = "MetalDuck, of %.0f GB";
+"monitor.gauge.lost" = "Lost frames";
+"monitor.gauge.lost_note" = "Capture drops, search skips";
+"monitor.state.in_time" = "In time";
+"monitor.state.close" = "Close";
+"monitor.state.late" = "Late";
+"monitor.state.low" = "Low";
+"monitor.state.busy" = "Busy";
+"monitor.state.raised" = "Raised";
+"monitor.state.high" = "High";
+"monitor.state.none" = "None";
+"monitor.state.some" = "Some";
+"monitor.state.many" = "Many";
+"monitor.verdict.nothing_running" = "Nothing is running.";
+"monitor.verdict.starting" = "Starting. The first numbers arrive in a second.";
+"monitor.verdict.source_slow" = "The source sends %d new frames a second. That is normal for a still or slow picture.";
+"monitor.verdict.smooth" = "Running smoothly. The picture reaches the screen at the full rate.";
+"monitor.verdict.below_goal" = "Working, but below the goal. Try a lower multiplier or scale factor.";
+"monitor.verdict.only_captured" = "Frame generation is on, but only captured frames were shown. No motion was ready in time to build frames between them.";
+"monitor.verdict.ok_v133" = "Optical-flow warping is producing frames (%d built, %d repeated).";
+"monitor.delete_logs_size" = "Delete saved log files (%@)";
+"monitor.save_logs_size" = "Save log files, %@";

@@ -6,11 +6,26 @@ enum UpscalingAlgorithm: String, Codable, Equatable, CaseIterable {
     case nativeLinear = "Native Linear"
     case metalFXSpatial = "MetalFX Spatial"
     case metalFXTemporal = "MetalFX Temporal"
+
+    var displayTitle: String {
+        switch self {
+        case .nativeLinear: return L10n.string("upscaler.native_linear")
+        case .metalFXSpatial: return L10n.string("upscaler.metalfx_spatial")
+        case .metalFXTemporal: return L10n.string("upscaler.metalfx_temporal")
+        }
+    }
 }
 
 enum SamplingMode: String, Codable, Equatable, CaseIterable {
     case nearest = "Nearest"
     case linear = "Linear"
+
+    var displayTitle: String {
+        switch self {
+        case .nearest: return L10n.string("sampling.nearest")
+        case .linear: return L10n.string("sampling.linear")
+        }
+    }
 }
 
 enum FrameGenerationMode: String, Codable, Equatable, CaseIterable {
@@ -50,6 +65,14 @@ enum ArtifactGuard: String, Codable, Equatable, CaseIterable {
         case .strong: return (0.001, 0.006)
         }
     }
+
+    var displayTitle: String {
+        switch self {
+        case .off: return L10n.string("artifact_guard.off")
+        case .balanced: return L10n.string("artifact_guard.balanced")
+        case .strong: return L10n.string("artifact_guard.strong")
+        }
+    }
 }
 
 /// Which shaders build the in-between frames.
@@ -58,6 +81,13 @@ enum FrameGenerationEngineKind: String, Codable, Equatable, CaseIterable {
     case metalDuck = "MetalDuck"
     /// Lossless Scaling's LSFG shaders, read from the user's Lossless.dll.
     case lossless = "Lossless FG"
+
+    var displayTitle: String {
+        switch self {
+        case .metalDuck: return L10n.string("engine.metalduck")
+        case .lossless: return L10n.string("engine.lossless")
+        }
+    }
 }
 
 struct RenderSettings: Codable, Equatable {
@@ -150,7 +180,7 @@ struct ShortcutSettings: Codable, Equatable {
     /// Returns a human-readable representation of the shortcut (e.g., "⌘⇧A").
     /// Uses a manual keycode mapping for reliability across different keyboard layouts.
     var displayString: String {
-        guard let keyCode = keyCode else { return "None" }
+        guard let keyCode = keyCode else { return L10n.string("shortcut.none") }
         var str = ""
         if modifiers & NSEvent.ModifierFlags.command.rawValue != 0 { str += "⌘" }
         if modifiers & NSEvent.ModifierFlags.option.rawValue != 0 { str += "⌥" }
@@ -161,7 +191,7 @@ struct ShortcutSettings: Codable, Equatable {
         switch keyCode {
         case 36: keyName = "↩"
         case 48: keyName = "⇥"
-        case 49: keyName = "Space"
+        case 49: keyName = L10n.string("shortcut.space")
         case 51: keyName = "⌫"
         case 53: keyName = "⎋"
         case 123: keyName = "←"
@@ -191,7 +221,7 @@ struct ShortcutSettings: Codable, Equatable {
                 43: ",", 44: "/", 45: "N", 46: "M", 47: ".",
                 50: "`",
             ]
-            keyName = keyMap[keyCode] ?? "Key\(keyCode)"
+            keyName = keyMap[keyCode] ?? L10n.string("shortcut.key_format", keyCode)
         }
         
         str += keyName

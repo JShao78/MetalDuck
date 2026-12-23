@@ -24,7 +24,7 @@ final class ProfileManager {
         }
         // Absolute safety fallback
         return Profile(
-            name: "Default",
+            name: L10n.string("profile.default"),
             settings: RenderSettings(),
             capture: CaptureConfiguration()
         )
@@ -161,7 +161,7 @@ final class ProfileManager {
     }
     
     func duplicateProfile(_ profile: Profile) -> Profile {
-        let newName = "\(profile.name) Copy"
+        let newName = L10n.string("profile.copy_format", profile.displayName)
         return createProfile(name: newName, settings: profile.settings, capture: profile.capture)
     }
     

@@ -57,16 +57,16 @@ final class PanelModel {
     var outputRate: Int { Int(captureRate) * multiplier }
 
     var sourceTitle: String {
-        if mode == .automatic { return "Front window" }
-        guard let sourceIndex, sources.indices.contains(sourceIndex) else { return "No source" }
+        if mode == .automatic { return L10n.string("panel.source.front_window") }
+        guard let sourceIndex, sources.indices.contains(sourceIndex) else { return L10n.string("panel.source.none") }
         return sources[sourceIndex]
     }
 
     /// Progress and problems are worth a line; "Sharpness: 0.30" is already on the slider.
     var notice: String? {
-        if needsScreenRecording { return "MetalDuck needs Screen Recording. Turned it on already? Relaunch to use it." }
+        if needsScreenRecording { return L10n.string("panel.screen_recording.message") }
         if statusIsError { return status }
-        return status.contains("…") || status.contains("...") || status.hasPrefix("Set a stop") ? status : nil
+        return status.contains("…") || status.contains("...") || status == L10n.string("panel.status.set_stop_shortcut") ? status : nil
     }
 
     func show(_ page: Page) {

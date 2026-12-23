@@ -35,38 +35,38 @@ struct ControlsPage: View {
     }
 
     private var source: some View {
-        column("Source", "macwindow", spacing: 28) {
+        column(L10n.string("panel.source.label_auto"), "macwindow", spacing: 28) {
             Segmented(items: CaptureModeChoice.allCases.map { ($0, $0.title) }, selection: model.mode) { mode in
                 model.mode = mode
                 model.send { $0.controlPanel($1, didSelectCaptureMode: mode) }
             }
-            .help("Capture a window, a whole display, or let MetalDuck pick.")
+            .help(L10n.string("group.capture.mode.help"))
             HStack(spacing: 8) {
                 GlassMenu(
-                    label: "Source",
+                    label: L10n.string("panel.source.label_auto"),
                     titles: model.sources,
                     selection: model.sourceIndex,
-                    placeholder: model.mode == .display ? "No displays found" : "No windows found",
+                    placeholder: model.mode == .display ? L10n.string("controls.no_displays") : L10n.string("controls.no_windows"),
                     fillsWidth: true
                 ) { index in
                     model.sourceIndex = index
                     model.send { $0.controlPanel($1, didSelectCaptureSourceAt: index) }
                 }
                 .disabled(model.mode == .automatic || model.sources.isEmpty)
-                RoundButton(symbol: "arrow.clockwise", label: "Refresh windows and displays", diameter: 34) {
+                RoundButton(symbol: "arrow.clockwise", label: L10n.string("panel.source.refresh.help"), diameter: 34) {
                     model.send { $0.controlPanelDidRequestRefreshSources($1) }
                 }
             }
-            SettingLine(title: "Show cursor") {
-                SettingToggle(label: "Show cursor", isOn: model.binding(\.showsCursor) { $0.controlPanel($1, didToggleCursor: $2) })
+            SettingLine(title: L10n.string("group.capture.cursor")) {
+                SettingToggle(label: L10n.string("group.capture.cursor"), isOn: model.binding(\.showsCursor) { $0.controlPanel($1, didToggleCursor: $2) })
             }
             SettingSlider(
-                title: "Capture rate", help: "The most frames kept a second. Match the source.",
+                title: L10n.string("group.capture.rate"), help: L10n.string("controls.capture_rate.help"),
                 value: model.binding(\.captureRate) { $0.controlPanel($1, didChangeCaptureFPS: Int($2)) },
                 range: 15...120, step: 1, text: "\(Int(model.captureRate)) fps"
             )
             SettingSlider(
-                title: "Queue depth", help: "Buffered frames. Higher is steadier, lower has less delay.",
+                title: L10n.string("group.capture.queue"), help: L10n.string("group.capture.queue.help"),
                 value: model.binding(\.queueDepth) { $0.controlPanel($1, didChangeQueueDepth: Int($2)) },
                 range: 1...8, step: 1, text: "\(Int(model.queueDepth))"
             )
@@ -74,9 +74,9 @@ struct ControlsPage: View {
     }
 
     private var generation: some View {
-        column("Frame generation", "sparkles", spacing: 32) {
+        column(L10n.string("group.fg"), "sparkles", spacing: 32) {
             Segmented(
-                items: [(1, "Off")] + FrameGenerationMode.allCases.map { ($0.multiplier, $0.title) },
+                items: [(1, L10n.string("common.off"))] + FrameGenerationMode.allCases.map { ($0.multiplier, $0.title) },
                 selection: model.multiplier, isLarge: true, tint: model.multiplier > 1 ? .built : .plain
             ) { multiplier in
                 model.multiplier = multiplier
@@ -86,28 +86,28 @@ struct ControlsPage: View {
                     model.send { $0.controlPanel($1, didToggleFrameGeneration: false) }
                 }
             }
-            .help("2×, 3× and 4× mean that many shown frames for every captured one.")
+            .help(L10n.string("group.fg.multiplier.help"))
             Text(model.multiplier == 1
-                ? "Shows the source as it is"
-                : "\(Int(model.captureRate)) × \(model.multiplier) = \(model.outputRate) frames a second")
+                ? L10n.string("controls.fg_off_note")
+                : L10n.string("controls.fg_output_note", Int(model.captureRate), model.multiplier, model.outputRate))
                 .font(.system(size: 12.5)).monospacedDigit().foregroundStyle(Tone.text(0.72))
                 .frame(maxWidth: .infinity).padding(.bottom, 4)
-            stacked("Artifact guard") {
-                Segmented(items: ArtifactGuard.allCases.map { ($0, $0.rawValue) }, selection: model.artifactGuard) { value in
+            stacked(L10n.string("group.fg.artifact_guard")) {
+                Segmented(items: ArtifactGuard.allCases.map { ($0, $0.displayTitle) }, selection: model.artifactGuard) { value in
                     model.artifactGuard = value
                     model.send { $0.controlPanel($1, didChangeArtifactGuard: value) }
                 }
             }
             .opacity(model.multiplier == 1 ? 0.4 : 1).disabled(model.multiplier == 1)
-            .help("Keeps large and fast things whole in the frames in between. Strong also stays closer to the real frames in the hardest scenes: cleaner, a little less smooth there. Off uses optical flow alone.")
-            stacked("Engine") {
-                Segmented(items: FrameGenerationEngineKind.allCases.map { ($0, $0.rawValue) }, selection: model.engine) { engine in
+            .help(L10n.string("controls.artifact_guard.help"))
+            stacked(L10n.string("group.fg.engine")) {
+                Segmented(items: FrameGenerationEngineKind.allCases.map { ($0, $0.displayTitle) }, selection: model.engine) { engine in
                     model.engine = engine
                     model.send { $0.controlPanel($1, didChangeFrameGenerationEngine: engine) }
                 }
             }
             .padding(.top, 5)
-            .help("MetalDuck's own engine, or Lossless Scaling's shaders from your own Lossless.dll.")
+            .help(L10n.string("controls.engine.help"))
         }
     }
 
@@ -121,30 +121,30 @@ struct ControlsPage: View {
     private var scaling: some View {
         // MetalFX Spatial first: it is the default.
         let upscalers: [UpscalingAlgorithm] = [.metalFXSpatial, .metalFXTemporal, .nativeLinear]
-        return column("Scaling", "arrow.up.left.and.arrow.down.right", spacing: 28) {
-            SettingLine(title: "Upscaler", help: "MetalFX Spatial is sharper; Native Linear is cheaper.") {
-                GlassMenu(label: "Upscaler", titles: upscalers.map(\.rawValue), selection: upscalers.firstIndex(of: model.upscaler)) { index in
+        return column(L10n.string("group.scaling"), "arrow.up.left.and.arrow.down.right", spacing: 28) {
+            SettingLine(title: L10n.string("group.scaling.upscaler"), help: L10n.string("group.scaling.upscaler.help")) {
+                GlassMenu(label: L10n.string("group.scaling.upscaler"), titles: upscalers.map(\.displayTitle), selection: upscalers.firstIndex(of: model.upscaler)) { index in
                     model.upscaler = upscalers[index]
                     model.send { $0.controlPanel($1, didChangeUpscalingAlgorithm: upscalers[index]) }
                 }
             }
-            SettingLine(title: "Fit to output", help: "Fill the output first, then apply the factor.") {
-                SettingToggle(label: "Fit to output", isOn: model.binding(\.fitsOutput) { $0.controlPanel($1, didToggleMatchOutputResolution: $2) })
+            SettingLine(title: L10n.string("group.scaling.fit"), help: L10n.string("group.scaling.fit.help")) {
+                SettingToggle(label: L10n.string("group.scaling.fit"), isOn: model.binding(\.fitsOutput) { $0.controlPanel($1, didToggleMatchOutputResolution: $2) })
             }
-            SettingLine(title: "Sampling", help: "Filter used for native resampling.") {
-                Segmented(items: SamplingMode.allCases.map { ($0, $0.rawValue) }, selection: model.sampling) { mode in
+            SettingLine(title: L10n.string("group.scaling.sampling"), help: L10n.string("group.scaling.sampling.help")) {
+                Segmented(items: SamplingMode.allCases.map { ($0, $0.displayTitle) }, selection: model.sampling) { mode in
                     model.sampling = mode
                     model.send { $0.controlPanel($1, didChangeSamplingMode: mode) }
                 }
                 .fixedSize()
             }
             SettingSlider(
-                title: "Scale factor",
+                title: L10n.string("group.scaling.factor"),
                 value: model.binding(\.scaleFactor) { $0.controlPanel($1, didChangeOutputScale: Float($2)) },
                 range: 0.75...3, text: String(format: "%.2f×", model.scaleFactor)
             )
             SettingSlider(
-                title: "Sharpness", help: "Sharpening after the resize.",
+                title: L10n.string("group.scaling.sharpness"), help: L10n.string("group.scaling.sharpness.help"),
                 value: model.binding(\.sharpness) { $0.controlPanel($1, didChangeSharpness: Float($2)) },
                 range: 0...1, text: String(format: "%.2f", model.sharpness)
             )
@@ -155,15 +155,15 @@ struct ControlsPage: View {
         HStack(spacing: 28) {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Dynamic resolution").font(.system(size: 14, weight: .semibold))
-                    Text("Lowers the scale when frames run late").font(.system(size: 12)).foregroundStyle(Tone.text(0.68))
+                    Text(L10n.string("group.dynres")).font(.system(size: 14, weight: .semibold))
+                    Text(L10n.string("controls.dynres.subtitle")).font(.system(size: 12)).foregroundStyle(Tone.text(0.68))
                 }
                 .fixedSize()
-                SettingToggle(label: "Dynamic resolution", isOn: model.binding(\.dynamicResolution) { $0.controlPanel($1, didToggleDynamicResolution: $2) })
+                SettingToggle(label: L10n.string("group.dynres"), isOn: model.binding(\.dynamicResolution) { $0.controlPanel($1, didToggleDynamicResolution: $2) })
             }
             // Minimum never passes maximum: moving one takes the other along.
             SettingSlider(
-                title: "Minimum",
+                title: L10n.string("group.dynres.min"),
                 value: Binding(get: { model.dynamicMinimum }, set: { value in
                     model.dynamicMinimum = value
                     model.dynamicMaximum = max(model.dynamicMaximum, value)
@@ -172,7 +172,7 @@ struct ControlsPage: View {
                 range: 0.5...1, text: String(format: "%.2f", model.dynamicMinimum), isEnabled: model.dynamicResolution
             )
             SettingSlider(
-                title: "Maximum",
+                title: L10n.string("group.dynres.max"),
                 value: Binding(get: { model.dynamicMaximum }, set: { value in
                     model.dynamicMaximum = value
                     model.dynamicMinimum = min(model.dynamicMinimum, value)
@@ -201,20 +201,20 @@ private struct LosslessStrip: View {
             }
             .fixedSize()
             HStack(spacing: 8) {
-                PillButton(title: "Open Steam", action: openSteam)
-                    .help("Opens the Steam console and copies the download command. MetalDuck imports the file when you come back.")
-                PillButton(title: copied ? "Copied" : "Copy command", action: copyCommand)
-                    .help("Paste this in the Steam console: \(LosslessScalingLibrary.downloadCommand)")
-                PillButton(title: "Import…", action: importFile).help("Choose a Lossless.dll you already have.")
+                PillButton(title: L10n.string("lossless.open_steam"), action: openSteam)
+                    .help(L10n.string("lossless.open_steam.help"))
+                PillButton(title: copied ? L10n.string("common.copied") : L10n.string("lossless.copy_command"), action: copyCommand)
+                    .help(L10n.string("lossless.copy_command.help", LosslessScalingLibrary.downloadCommand))
+                PillButton(title: L10n.string("common.import_ellipsis"), action: importFile).help(L10n.string("lossless.import.help"))
             }
-            Segmented(items: [(false, "Quality"), (true, "Performance")], selection: model.losslessPerformance) { performance in
+            Segmented(items: [(false, L10n.string("group.fg.lsfg_mode.quality")), (true, L10n.string("group.fg.lsfg_mode.performance"))], selection: model.losslessPerformance) { performance in
                 model.losslessPerformance = performance
                 model.send { $0.controlPanel($1, didChangeLosslessPerformance: performance) }
             }
             .frame(width: 210)
-            .help("Performance uses half of LSFG's feature channels: faster, a little softer.")
+            .help(L10n.string("group.fg.lsfg_mode.help"))
             SettingSlider(
-                title: "Flow scale", help: "Resolution of the motion search. Lower is faster; 100% follows motion most closely.",
+                title: L10n.string("group.fg.flow_scale"), help: L10n.string("group.fg.flow_scale.help"),
                 value: model.binding(\.losslessFlowScale) { $0.controlPanel($1, didChangeLosslessFlowScale: Float($2)) },
                 range: 0.25...1, text: "\(Int((model.losslessFlowScale * 100).rounded()))%"
             )
@@ -224,13 +224,14 @@ private struct LosslessStrip: View {
         // Coming back from Steam: the download may be there now.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in refresh() }
         .alert(alert?.title ?? "", isPresented: Binding(get: { alert != nil }, set: { if !$0 { alert = nil } })) {
-            Button("OK") {}
+            Button(L10n.string("common.ok")) {}
         } message: { Text(alert?.message ?? "") }
     }
 
     private var fileStatus: String {
-        guard let size = model.losslessFileSize else { return "Not found" }
-        return "Imported, " + ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)
+        guard let size = model.losslessFileSize else { return L10n.string("lossless.status.not_found") }
+        let sizeString = ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)
+        return L10n.string("lossless.status.imported", sizeString)
     }
 
     private func refresh() {
@@ -259,15 +260,18 @@ private struct LosslessStrip: View {
     private func openSteam() {
         copyCommand()
         if !LosslessScalingLibrary.openSteamConsole() {
-            alert = ("Steam is not installed", "Install Steam, sign in, then try again. The command \(LosslessScalingLibrary.downloadCommand) is on the clipboard.")
+            alert = (
+                L10n.string("lossless.alert.no_steam.title"),
+                L10n.string("lossless.alert.no_steam.message", LosslessScalingLibrary.downloadCommand)
+            )
         }
     }
 
     private func importFile() {
         guard let window = NSApplication.shared.keyWindow else { return }
         let panel = NSOpenPanel()
-        panel.message = "Choose Lossless.dll from your Lossless Scaling download."
-        panel.prompt = "Import"
+        panel.message = L10n.string("lossless.panel.message")
+        panel.prompt = L10n.string("common.import")
         panel.canChooseDirectories = false
         if let dll = UTType(filenameExtension: "dll") { panel.allowedContentTypes = [dll] }
         if let folder = LosslessScalingLibrary.steamDownloadFolder { panel.directoryURL = folder }
@@ -278,7 +282,7 @@ private struct LosslessStrip: View {
                 model.losslessFileSize = LosslessScalingLibrary.installedSize
                 engineReady()
             } catch {
-                alert = ("Could not import Lossless.dll", error.localizedDescription)
+                alert = (L10n.string("lossless.alert.import_failed.title"), error.localizedDescription)
             }
         }
     }

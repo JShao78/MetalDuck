@@ -13,8 +13,10 @@ if [[ ! -d "$SDKROOT_PATH" ]]; then
   exit 1
 fi
 
-echo "Building release binary..."
-SDKROOT="$SDKROOT_PATH" swift build -c release --build-system native
+if [[ "${SKIP_BUILD:-0}" != "1" ]]; then
+  echo "Building release binary..."
+  SDKROOT="$SDKROOT_PATH" swift build -c release --build-system native
+fi
 
 BIN_DIR="$ROOT_DIR/.build/release"
 PRODUCT_BIN="$BIN_DIR/MetalDuck"
@@ -61,6 +63,13 @@ cat > "$CONTENTS_DIR/Info.plist" <<PLIST
   <string>MetalDuck</string>
   <key>CFBundleDisplayName</key>
   <string>MetalDuck</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>zh-Hans</string>
+  </array>
   <key>CFBundleIdentifier</key>
   <string>com.nycolazs.metaldduck</string>
   <key>CFBundleVersion</key>

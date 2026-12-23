@@ -23,7 +23,7 @@ final class DeleteProfileViewController: NSViewController {
     }
 
     override func loadView() {
-        let deleteButton = GlassButton.push("Delete", target: self, action: #selector(handleDelete), isDefault: true)
+        let deleteButton = GlassButton.push(L10n.string("profile.delete.confirm"), target: self, action: #selector(handleDelete), isDefault: true)
         deleteButton.hasDestructiveAction = true
         deleteButton.bezelColor = .systemRed
 
@@ -31,10 +31,10 @@ final class DeleteProfileViewController: NSViewController {
             width: 380,
             symbol: "trash",
             symbolTint: .systemRed,
-            title: "Delete “\(profileName)”?",
-            message: "This profile and its settings will be removed. This can’t be undone.",
+            title: L10n.string("profile.delete.title", profileName),
+            message: L10n.string("profile.delete.message"),
             buttons: [
-                GlassButton.push("Cancel", target: self, action: #selector(handleCancel), isCancel: true),
+                GlassButton.push(L10n.string("common.cancel"), target: self, action: #selector(handleCancel), isCancel: true),
                 deleteButton
             ]
         )
